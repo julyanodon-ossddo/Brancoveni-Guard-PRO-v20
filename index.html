@@ -1,2 +1,118 @@
-cat > index.html
-cat > index.html
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brancoveni Guard PRO v20</title>
+<script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#121212;color:#fff;display:flex;flex-direction:column;min-height:100vh}
+header{background:#1f1f1f;padding:12px;text-align:center;border-bottom:2px solid #00ff88}
+header h1{font-size:18px;color:#00ff88}
+.video-box{position:relative;width:100%;max-width:640px;margin:10px auto;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9;border:1px solid #333}
+video,canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+canvas{pointer-events:none;z-index:2}
+.radar{background:#1e1e1e;margin:8px 12px;padding:14px;border-radius:10px;text-align:center;border:1px solid #333}
+.radar.alerta{background:#b30000;border-color:#ffff00}
+#r-stat{font-size:16px;font-weight:bold;color:#00ff88;margin-bottom:5px}
+.radar.alerta #r-stat{color:#ffff00;font-size:18px}
+.stats{display:flex;justify-content:space-around;margin-top:8px;font-size:15px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;max-width:640px;margin:0 auto;width:100%}
+button{padding:14px 10px;font-size:15px;font-weight:bold;border:none;border-radius:8px;cursor:pointer;color:#fff}
+button:disabled{opacity:0.5}
+.b-cam{background:#007bff}.b-rec{background:#dc3545}.b-rec.on{background:#ff9800;color:#000}.b-ai{background:#28a745}.b-gps{background:#6f42c1}
+#log{text-align:center;font-size:13px;color:#aaa;padding:8px}
+</style>
+</head>
+<body>
+<header><h1>BRANCOVENI GUARD PRO v20</h1></header>
+<div class="video-box"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas></div>
+<div id="r-box" class="radar">
+  <div id="r-stat">GPS Radar: Oprit (Apasa butonul mov)</div>
+  <div class="stats"><span>Viteza: <strong id="vit">0</strong> km/h</span><span>Distanta: <strong id="dist">--</strong> m</span></div>
+</div>
+<div class="controls">
+  <button id="b-cam" class="b-cam" onclick="startCam()">1. Porneste Camera</button>
+  <button id="b-gps" class="b-gps" onclick="startGPS()">2. Activeaza Radar GPS</button>
+  <button id="b-ai" class="b-ai" onclick="toggleAI()" disabled>3. Detectie Trafic AI</button>
+  <button id="b-rec" class="b-rec" onclick="toggleRec()" disabled>4. Inregistreaza Video</button>
+</div>
+<div id="log">Pregatit. Apasa pe Porneste Camera.</div>
+<script>
+const v=document.getElementById("v"),c=document.getElementById("c"),ctx=c.getContext("2d"),log=document.getElementById("log");
+let stream=null,rec=null,chunks=[],isRec=false,aiModel=null,aiOn=false,actx=null,lastBeep=0;
+const radare=[
+  {n:"Radar / Rovinieta Piatra-Olt DN65",lat:44.3614,lon:24.2618,lim:50},
+  {n:"Radar Ganeasa / Pod Olt",lat:44.4152,lon:24.3165,lim:50},
+  {n:"Radar Slatina Intrare DN65",lat:44.4268,lon:24.3410,lim:50},
+  {n:"Radar Bals DN65",lat:44.3515,lon:24.0980,lim:50}
+];
+async function startCam(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true});
+    v.srcObject=stream;
+    v.onloadedmetadata=()=>{c.width=v.videoWidth;c.height=v.videoHeight;document.getElementById("b-rec").disabled=false;document.getElementById("b-ai").disabled=false;document.getElementById("b-cam").innerText="Camera Activa";log.innerText="Camera merge!";};
+  }catch(e){log.innerText="Eroare camera! Verifica permisiunile.";}
+}
+function toggleRec(){
+  const b=document.getElementById("b-rec");
+  if(!isRec){
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
+    rec.onstop=()=>{
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));
+      a.download="Guard_"+Date.now()+".webm";a.click();log.innerText="Video salvat in Downloads!";
+    };
+    rec.start();isRec=true;b.classList.add("on");b.innerText="Opreste si Salveaza";log.innerText="Se inregistreaza...";
+  }else{rec.stop();isRec=false;b.classList.remove("on");b.innerText="4. Inregistreaza Video";}
+}
+async function toggleAI(){
+  const b=document.getElementById("b-ai");
+  if(aiOn){aiOn=false;b.innerText="3. Detectie Trafic AI";ctx.clearRect(0,0,c.width,c.height);return;}
+  b.disabled=true;log.innerText="Se incarca AI...";
+  if(!aiModel)aiModel=await cocoSsd.load();
+  b.disabled=false;aiOn=true;b.innerText="Opreste AI";log.innerText="AI Activ!";loopAI();
+}
+async function loopAI(){
+  if(!aiOn)return;
+  const preds=await aiModel.detect(v);ctx.clearRect(0,0,c.width,c.height);
+  const tr={"traffic light":"SEMAFOR","stop sign":"STOP","car":"MASINA","truck":"CAMION","bus":"AUTOBUZ","person":"PIETON"};
+  preds.forEach(p=>{
+    if(p.score>0.5){
+      const[x,y,w,h]=p.bbox;ctx.strokeStyle="#00ff88";ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);
+      ctx.fillStyle="rgba(0,0,0,0.7)";ctx.fillRect(x,y>22?y-22:y,w,22);
+      ctx.fillStyle="#fff";ctx.font="bold 14px sans-serif";ctx.fillText((tr[p.class]||p.class)+" "+Math.round(p.score*100)+"%",x+4,y>22?y-6:y+16);
+    }
+  });
+  requestAnimationFrame(loopAI);
+}
+function beep(){
+  if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=0.5;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.3);
+}
+function distM(la1,lo1,la2,lo2){
+  const R=6371e3,r=Math.PI/180,dLa=(la2-la1)*r,dLo=(lo2-lo1)*r;
+  const a=Math.sin(dLa/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)**2;
+  return Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));
+}
+function startGPS(){
+  if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();beep();
+  const st=document.getElementById("r-stat"),bx=document.getElementById("r-box");
+  document.getElementById("b-gps").innerText="Radar GPS Activ";
+  navigator.geolocation.watchPosition(pos=>{
+    const la=pos.coords.latitude,lo=pos.coords.longitude,kmh=pos.coords.speed?Math.round(pos.coords.speed*3.6):0;
+    document.getElementById("vit").innerText=kmh;
+    let minD=999999,near=null;
+    radare.forEach(r=>{const d=distM(la,lo,r.lat,r.lon);if(d<minD){minD=d;near=r;}});
+    document.getElementById("dist").innerText=near?minD:"--";
+    if(near&&minD<=500){
+      bx.classList.add("alerta");st.innerText="ATENTIE! "+near.n+" ("+near.lim+" km/h)";
+      if(Date.now()-lastBeep>3000){beep();lastBeep=Date.now();}
+    }else{bx.classList.remove("alerta");st.innerText="Drum liber - Niciun radar aproape";}
+  },()=>{st.innerText="Eroare GPS! Activeaza Locatia.";},{enableHighAccuracy:true});
+}
+</script>
+</body>
+</html>
