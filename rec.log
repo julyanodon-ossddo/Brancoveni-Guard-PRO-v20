@@ -1,0 +1,24 @@
+[ WARN:0@0.725] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video1): can't open camera by index
+[ERROR:0@0.780] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@0.780] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video2): can't open camera by index
+[ WARN:0@0.811] global cap.cpp:435 open VIDEOIO(FFMPEG): raised OpenCV exception:
+
+OpenCV(5.1.0) /io/opencv/modules/videoio/src/cap_ffmpeg_impl.hpp:1225: error: (-2:Unspecified error) in function 'bool CvCapture_FFMPEG::open(const char*, int, const cv::Ptr<cv::IStreamReader>&, const cv::VideoCaptureParameters&)'
+> VIDEOIO/FFMPEG: Camera index out of range (expected: 'index < device_list->nb_devices'), where
+>     'index' is 2
+> must be less than
+>     'device_list->nb_devices' is 2
+
+
+[ERROR:0@0.812] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@0.812] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video3): can't open camera by index
+[ WARN:0@0.813] global cap.cpp:435 open VIDEOIO(FFMPEG): raised OpenCV exception:
+
+OpenCV(5.1.0) /io/opencv/modules/videoio/src/cap_ffmpeg_impl.hpp:1225: error: (-2:Unspecified error) in function 'bool CvCapture_FFMPEG::open(const char*, int, const cv::Ptr<cv::IStreamReader>&, const cv::VideoCaptureParameters&)'
+> VIDEOIO/FFMPEG: Camera index out of range (expected: 'index < device_list->nb_devices'), where
+>     'index' is 3
+> must be less than
+>     'device_list->nb_devices' is 2
+
+
+[ERROR:0@0.814] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
