@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Truck Guard PRO v22 — International ADAS & Radar (20 Languages)</title>
+  <title>Truck Guard PRO v22</title>
   <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
@@ -13,7 +12,6 @@
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
     body.hud { transform: scaleX(-1); }
 
-    /* ECRAN LICENTA */
     #lic-scr { position: fixed; inset: 0; background: radial-gradient(circle at top, #1e293b, #070b14); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .lic-card { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 28px 22px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
     .badge { display: inline-block; background: linear-gradient(90deg, #00f0ff, #3b82f6); color: #000; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
@@ -21,40 +19,30 @@
     .btn-act { width: 100%; padding: 14px; border-radius: 10px; border: none; font-weight: 700; font-size: 15px; background: linear-gradient(90deg, #00f0ff, #2563eb); color: #000; cursor: pointer; }
 
     header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0d1322; border-bottom: 1px solid #1e293b; gap: 8px; }
-    .brand { font-weight: 900; font-size: 15px; letter-spacing: 0.5px; }
+    .brand { font-weight: 900; font-size: 15px; }
     .brand span { color: var(--accent); }
     .hdr-controls { display: flex; align-items: center; gap: 6px; }
-    select.lang-sel { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    select.lang-sel { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; }
     .pill { font-size: 11px; background: rgba(16,185,129,0.15); color: var(--green); padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); cursor: pointer; font-weight: 700; }
 
     .wrap { max-width: 720px; width: 100%; margin: 0 auto; padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-
-    /* CAMERA VIDEO */
     .vframe { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
     video, canvas#c { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     canvas#c { pointer-events: none; z-index: 2; }
     .rec-b { position: absolute; top: 10px; left: 10px; z-index: 3; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; display: none; }
 
-    /* COCKPIT: VITEZOMETRU + RADAR SONAR */
     .cockpit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .instrument { background: var(--card); border: 1px solid #1e293b; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .inst-title { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
 
-    .speed-dial {
-      width: 126px; height: 126px; border-radius: 50%;
-      background: radial-gradient(circle, #0f172a 60%, #1e293b 100%);
-      border: 4px solid var(--accent);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0,0,0,0.8);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
+    .speed-dial { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #0f172a 60%, #1e293b 100%); border: 4px solid var(--accent); box-shadow: 0 0 20px rgba(0, 240, 255, 0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; }
     .speed-dial.fast { border-color: var(--warn); box-shadow: 0 0 25px rgba(245, 158, 11, 0.4); }
     .speed-dial.danger { border-color: var(--red); box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); }
     .spd-num { font-size: 36px; font-weight: 900; line-height: 1; color: #fff; }
     .spd-unit { font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 2px; }
     .g-pill { margin-top: 6px; font-size: 11px; color: var(--muted); background: #090d16; padding: 2px 8px; border-radius: 10px; }
 
-    .sonar-wrap { position: relative; width: 126px; height: 126px; border-radius: 50%; background: #051410; border: 2px solid #10b981; overflow: hidden; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+    .sonar-wrap { position: relative; width: 120px; height: 120px; border-radius: 50%; background: #051410; border: 2px solid #10b981; overflow: hidden; }
     .sonar-grid { position: absolute; inset: 0; background: radial-gradient(circle, transparent 30%, rgba(16,185,129,0.2) 31%, transparent 32%, transparent 65%, rgba(16,185,129,0.2) 66%, transparent 67%); }
     .sonar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.5) 0deg, transparent 70deg); animation: sweep 2.5s linear infinite; display: none; }
     .sonar-wrap.active .sonar-sweep { display: block; }
@@ -81,15 +69,14 @@
 </head>
 <body>
 
-  <!-- LICENTA -->
   <div id="lic-scr">
     <div class="lic-card">
-      <div class="badge">TRUCK GUARD PRO • 20 LANGUAGES</div>
+      <div class="badge">TRUCK GUARD PRO • 20 LIMBI</div>
       <h2>TRUCK GUARD PRO</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:6px;">Enter License Key / Introdu Cheia de Licență</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px;">Introdu cheia de licență pentru activare</p>
       <input type="text" id="lic-key" class="lic-in" value="TRUCK-GUARD-PRO-2026">
-      <button class="btn-act" onclick="verLic()">ACTIVATE PRO LICENSE</button>
-      <p id="lic-err" style="color:#ef4444;font-size:12px;margin-top:8px;display:none;">Invalid License Key!</p>
+      <button class="btn-act" onclick="verLic()">ACTIVEAZĂ LICENȚA PRO</button>
+      <p id="lic-err" style="color:#ef4444;font-size:12px;margin-top:8px;display:none;">Cheie invalidă!</p>
     </div>
   </div>
 
@@ -97,26 +84,13 @@
     <div class="brand">🚛 TRUCK <span>GUARD PRO</span></div>
     <div class="hdr-controls">
       <select id="lang-select" class="lang-sel" onchange="schimbaLimba()">
-        <option value="ro">🇷🇴 RO</option>
-        <option value="en">🇬🇧 EN</option>
-        <option value="de">🇩🇪 DE</option>
-        <option value="fr">🇫🇷 FR</option>
-        <option value="es">🇪🇸 ES</option>
-        <option value="it">🇮🇹 IT</option>
-        <option value="hu">🇭🇺 HU</option>
-        <option value="pl">🇵🇱 PL</option>
-        <option value="bg">🇧🇬 BG</option>
-        <option value="ru">🇷🇺 RU</option>
-        <option value="tr">🇹🇷 TR</option>
-        <option value="nl">🇳🇱 NL</option>
-        <option value="cs">🇨🇿 CS</option>
-        <option value="sk">🇸🇰 SK</option>
-        <option value="hr">🇭🇷 HR</option>
-        <option value="sr">🇷🇸 SR</option>
-        <option value="uk">🇺🇦 UK</option>
-        <option value="pt">🇵🇹 PT</option>
-        <option value="el">🇬🇷 EL</option>
-        <option value="sv">🇸🇪 SV</option>
+        <option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option>
+        <option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option>
+        <option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option><option value="bg">🇧🇬 BG</option>
+        <option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option>
+        <option value="cs">🇨🇿 CS</option><option value="sk">🇸🇰 SK</option><option value="hr">🇭🇷 HR</option>
+        <option value="sr">🇷🇸 SR</option><option value="uk">🇺🇦 UK</option><option value="pt">🇵🇹 PT</option>
+        <option value="el">🇬🇷 EL</option><option value="sv">🇸🇪 SV</option>
       </select>
       <div class="pill" id="voice-pill" onclick="toggleVoice()">🔊 ON</div>
     </div>
@@ -147,10 +121,20 @@
           <div class="sonar-center"></div>
           <div class="radar-blip" id="blip"></div>
         </div>
-        <div class="dist-badge" id="dist-lbl">Radar Off</div>
+        <div class="dist-badge" id="dist-lbl">Radar Oprit</div>
       </div>
     </div>
 
     <div class="rban" id="r-box">
       <div>
-        <div class="rtitle" id="r-stat">Truck Guard Ready</div>
+        <div class="rtitle" id="r-stat">Sistem Pregătit</div>
+        <div class="rsub" id="r-sub">Pornește Radarul GPS sau Simulare</div>
+      </div>
+      <div style="font-size:20px;">🛡️</div>
+    </div>
+
+    <div class="agrid">
+      <button class="btn btn-pri" id="b-cam" onclick="startCam()">📷 1. Cameră Video</button>
+      <button class="btn" id="b-gps" onclick="startGPS()">📡 2. Radar GPS Live</button>
+      <button class="btn" id="b-ai" onclick="toggleAI()" disabled>🚦 3. Detecție AI</button>
+
