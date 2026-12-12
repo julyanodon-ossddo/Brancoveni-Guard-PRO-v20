@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truck Guard PRO — Sistem ADAS, Radar Sonar & BlackBox (20 Limbi)</title>
+  <style>
+    :root { --bg: #070b14; --card: #101726; --accent: #00f0ff; --blue: #2563eb; --green: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* NAVIGATIE */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: rgba(13, 19, 34, 0.95); border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 100; }
+    .logo { font-weight: 900; font-size: 18px; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-btn { background: rgba(0, 240, 255, 0.12); color: var(--accent); border: 1px solid var(--accent); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 700; }
+
+    /* SECTIUNE PRINCIPALA (HERO) */
+    .hero { text-align: center; padding: 64px 20px 50px; background: radial-gradient(circle at top, #1e293b 0%, #070b14 70%); border-bottom: 1px solid #1e293b; }
+    .pill { display: inline-block; background: linear-gradient(90deg, rgba(0,240,255,0.15), rgba(37,99,235,0.15)); border: 1px solid rgba(0,240,255,0.4); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 18px; }
+    h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; max-width: 760px; margin: 0 auto 16px; line-height: 1.2; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 30px; font-size: 16px; }
+
+    .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn-buy { background: linear-gradient(90deg, #00f0ff, #2563eb); color: #000; font-weight: 800; font-size: 16px; padding: 16px 32px; border-radius: 12px; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 240, 255, 0.25); }
+    .btn-demo { background: var(--card); color: var(--text); border: 1px solid #334155; font-weight: 700; font-size: 15px; padding: 16px 26px; border-radius: 12px; text-decoration: none; }
+
+    /* CARACTERISTICI */
+    .section { max-width: 960px; margin: 0 auto; padding: 50px 20px; }
+    .sec-title { text-align: center; font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 24px; }
+    .card-icon { font-size: 28px; margin-bottom: 12px; }
+    .card h3 { font-size: 18px; color: var(--accent); margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* PRET & LICENTA */
+    .pricing-box { max-width: 460px; margin: 0 auto; background: linear-gradient(180deg, #111827, #0b1120); border: 2px solid var(--accent); border-radius: 20px; padding: 32px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0, 240, 255, 0.12); }
+    .price { font-size: 44px; font-weight: 900; color: #fff; margin: 12px 0 4px; }
+    .price span { font-size: 16px; color: var(--muted); font-weight: 500; }
+    .check-list { list-style: none; text-align: left; margin: 22px 0; font-size: 14px; }
+    .check-list li { padding: 8px 0; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
+    .check-list li::before { content: "✓ "; color: var(--green); font-weight: 900; margin-right: 6px; }
+
+    /* PASI INSTALARE */
+    .steps { background: #0d1322; border-radius: 16px; padding: 28px; border: 1px solid #1e293b; margin-top: 30px; }
+    .steps h3 { margin-bottom: 14px; color: #fff; }
+    .steps ol { padding-left: 20px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* TERMENI LEGALI */
+    .legal { max-width: 960px; margin: 20px auto 40px; padding: 24px; background: #0b101d; border: 1px solid #1e293b; border-radius: 14px; font-size: 12px; color: #64748b; }
+    .legal h4 { color: #cbd5e1; font-size: 14px; margin-bottom: 10px; }
+    .legal p { margin-bottom: 8px; }
+    footer { text-align: center; padding: 20px; border-top: 1px solid #1e293b; font-size: 12px; color: #475569; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">🚛 TRUCK <span>GUARD PRO</span></div>
+    <a href="./index.html" class="nav-btn">Deschide Aplicația →</a>
+  </nav>
+
+  <section class="hero">
+    <div class="pill">EDIȚIE INTERNAȚIONALĂ • 20 LIMBI EUROPEANE</div>
+    <h1>Asistentul complet pentru șoferii profesioniști și transportatori</h1>
+    <p>Transformă orice telefon Android într-un bord digital cu Vitezometru GPS, Radar Sonar 360°, Alerte Vocale în 20 de limbi, Detecție AI și BlackBox Video.</p>
+    <div class="cta-group">
+      <!-- ÎNLOCUIEȘTE LINK-UL DE MAI JOS CU LINK-UL PRODUSULUI TĂU DE PE GUMROAD -->
+      <a href="#cumpara" class="btn-buy">Cumpără Licența PRO (Plată Unică)</a>
+      <a href="./index.html" class="btn-demo">Am deja Cheie de Licență</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title">Tot ce ai nevoie într-o singură aplicație</h2>
+    <p class="sec-sub">Fără aparate scumpe pe parbriz, fără cabluri suplimentare și fără abonamente lunare.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>Radar Sonar 360° & Alerte Vocale</h3>
+        <p>Detectează apropierea de camere fixe și puncte de control, afișând distanța în timp real și avertizând vocal în limba aleasă.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>20 de Limbi Integrate</h3>
+        <p>Interfață și sinteză vocală instantanee în Română, Engleză, Germană, Franceză, Spaniolă, Italiană, Maghiară, Poloneză și alte 12 limbi.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚦</div>
+        <h3>Asistent Vizual AI (ADAS)</h3>
+        <p>Analizează drumul prin camera telefonului și marchează pe ecran vehiculele, pietonii, semafoarele și indicatoarele STOP.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏺️</div>
+        <h3>BlackBox Video & Senzor G</h3>
+        <p>Înregistrează traseul direct în memoria telefonului și monitorizează accelerația laterală (Forța G) în curbe și la frânare.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Vitezometru Digital GPS</h3>
+        <p>Cadran iluminat cu schimbare automată a culorii la depășirea pragurilor de viteză și mod HUD pentru proiecție pe parbriz noaptea.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Instalare Rapidă Fără Magazin</h3>
+        <p>Funcționează direct în browserul telefonului și se instalează pe ecranul principal printr-o singură atingere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cumpara">
+    <div class="pricing-box">
+      <div class="pill" style="margin-bottom:6px;">LICENȚĂ PE VIAȚĂ</div>
+      <h2>Truck Guard PRO v22</h2>
+      <div class="price">15 € <span>/ plată unică</span></div>
+      <p style="font-size:13px;color:var(--muted);">Primești cheia de activare instantaneu pe email</p>
+      <ul class="check-list">
+        <li>Acces nelimitat la toate modulele PRO</li>
+        <li>Toate cele 20 de limbi + Voce GPS incluse</li>
+        <li>Actualizări gratuite ale bazei de date</li>
+        <li>Licență valabilă pentru 1 dispozitiv mobil</li>
+        <li>Suport tehnic direct pentru instalare</li>
+      </ul>
+      <!-- PUNE AICI LINK-UL TĂU DE PLATĂ GUMROAD -->
+      <a href="https://gumroad.com" target="_blank" class="btn-buy" style="display:block;width:100%;">Comandă Acum cu Cardul →</a>
+    </div>
+
+    <div class="steps">
+      <h3>📲 Cum instalezi aplicația pe telefon după cumpărare:</h3>
+      <ol>
+        <li>Deschide link-ul aplicației în browserul <strong>Google Chrome</strong> de pe telefonul tău Android.</li>
+        <li>Introdu <strong>cheia de licență</strong> primită pe email după plată și apasă <em>Activează Licența PRO</em>.</li>
+        <li>Apasă pe meniul Chrome (cele 3 puncte <strong>⋮</strong> din dreapta-sus) și selectează <strong>Adaugă pe ecranul de pornire</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="legal">
+    <h4>Termeni de Utilizare, Licențiere (EULA) și Confidențialitate (GDPR)</h4>
+    <p><strong>1. Dreptul de utilizare:</strong> Achiziționarea unei chei de licență Truck Guard PRO conferă un drept neexclusiv și netransferabil de utilizare pe un singur dispozitiv mobil. Distribuirea neautorizată a cheii de licență atrage blocarea automată a accesului.</p>
+    <p><strong>2. Limitarea răspunderii:</strong> Truck Guard PRO este un sistem informativ de asistență a conducătorului auto (ADAS). Aplicația nu înlocuiește atenția șoferului, indicatoarele rutiere fizice sau respectarea legislației rutiere în vigoare. Dezvoltatorul nu își asumă răspunderea pentru amenzi, sancțiuni sau evenimente rutiere.</p>
+    <p><strong>3. Protecția datelor (GDPR):</strong> Toate fluxurile video, datele GPS și informațiile senzorilor sunt procesate 100% local, exclusiv pe dispozitivul utilizatorului. Aplicația nu colectează, nu transmite și nu stochează înregistrări video pe servere externe.</p>
+    <p><strong>4. Politica de retur:</strong> Conform OUG 34/2014 art. 16 lit. m, produsele digitale livrate electronic prin cheie de licență nu mai pot fi returnate după activarea cheii.</p>
+  </div>
+
+  <footer>
+    © 2026 Truck Guard PRO Systems • Toate drepturile rezervate.
+  </footer>
+
+</body>
+</html>
