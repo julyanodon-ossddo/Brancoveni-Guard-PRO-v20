@@ -75,4 +75,224 @@ body{background:var(--bg);color:var(--txt);line-height:1.6}
 <div class="step"><div class="step-num">5</div><div><h4>Comenzi Vocale Hands-Free si Auto-Reparare</h4><p>Apasati Comanda si rostiti „Salveaza video”, „Stare tahograf” sau „Repara sistemul”. Butonul portocaliu REPARA &amp; RECALIBREAZA recalibreaza instant intregul sistem in timpul cursei.</p></div></div>
 </div>
 </body>
-</html>
+</html><!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Brâncoveni Guard PRO v20</title>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #121212; color: #ffffff; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: #1f1f1f; padding: 12px 15px; text-align: center; border-bottom: 2px solid #00ff88; }
+    header h1 { font-size: 18px; color: #00ff88; }
+    .video-container { position: relative; width: 100%; max-width: 640px; margin: 10px auto; background: #000; border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; border: 1px solid #333; }
+    video, canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    canvas { pointer-events: none; z-index: 2; }
+    .radar-panel { background: #1e1e1e; margin: 8px 12px; padding: 14px; border-radius: 10px; text-align: center; border: 1px solid #333; }
+    .radar-panel.alerta { background: #b30000; border-color: #ffff00; }
+    #radar-status { font-size: 16px; font-weight: bold; color: #00ff88; margin-bottom: 5px; }
+    .radar-panel.alerta #radar-status { color: #ffff00; font-size: 18px; }
+    .stats-row { display: flex; justify-content: space-around; margin-top: 8px; font-size: 15px; color: #ddd; }
+    .stats-row span strong { color: #fff; font-size: 18px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px; max-width: 640px; margin: 0 auto; width: 100%; }
+    button { padding: 14px 10px; font-size: 15px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-cam { background: #007bff; }
+    .btn-rec { background: #dc3545; }
+    .btn-rec.recording { background: #ff9800; color: #000; }
+    .btn-ai { background: #28a745; }
+    .btn-gps { background: #6f42c1; }
+    #log-status { text-align: center; font-size: 13px; color: #aaa; padding: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ BRÂNCOVENI GUARD PRO v20</h1>
+  </header>
+
+  <div class="video-container">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <div id="radar-box" class="radar-panel">
+    <div id="radar-status">GPS Radar: Oprit (Apasă pe butonul mov)</div>
+    <div class="stats-row">
+      <span>Viteză: <strong id="viteza-val">0</strong> km/h</span>
+      <span>Distanță: <strong id="distanta-val">--</strong> m</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-start-cam" class="btn-cam" onclick="pornesteCamera()">📷 1. Pornește Camera</button>
+    <button id="btn-gps" class="btn-gps" onclick="pornesteRadarGPS()">📡 2. Activează Radar GPS</button>
+    <button id="btn-ai" class="btn-ai" onclick="pornesteDetectieAI()" disabled>🚦 3. Detecție Trafic AI</button>
+    <button id="btn-rec" class="btn-rec" onclick="comutaInregistrare()" disabled>⏺️ 4. Înregistrează Video</button>
+  </div>
+
+  <div id="log-status">Pregătit. Apasă pe „Pornește Camera” pentru a începe.</div>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const logStatus = document.getElementById('log-status');
+
+    let streamGlobal = null;
+    let mediaRecorder = null;
+    let bucatiVideo = [];
+    let esteInregistrare = false;
+    let modelAI = null;
+    let detectieActiva = false;
+    let audioCtx = null;
+    let ultimaAlerta = 0;
+
+    const puncteRadar = [
+      { nume: "Radar / Cameră Rovinietă - Piatra-Olt (DN65)", lat: 44.3614, lon: 24.2618, limita: 50 },
+      { nume: "Zonă Radar - Găneasa / Pod Olt", lat: 44.4152, lon: 24.3165, limita: 50 },
+      { nume: "Zonă Radar - Slatina Intrare DN65", lat: 44.4268, lon: 24.3410, limita: 50 },
+      { nume: "Zonă Radar - Balș DN65", lat: 44.3515, lon: 24.0980, limita: 50 }
+    ];
+
+    async function pornesteCamera() {
+      try {
+        logStatus.innerText = "Se cere accesul la cameră...";
+        streamGlobal = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: true
+        });
+        video.srcObject = streamGlobal;
+        video.onloadedmetadata = () => {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          document.getElementById('btn-rec').disabled = false;
+          document.getElementById('btn-ai').disabled = false;
+          document.getElementById('btn-start-cam').innerText = "✅ Cameră Activă";
+          logStatus.innerText = "Camera funcționează. Poți porni AI-ul sau înregistrarea.";
+        };
+      } catch (err) {
+        logStatus.innerText = "Eroare cameră: Verifică permisiunile sau deschide prin HTTPS!";
+      }
+    }
+
+    function comutaInregistrare() {
+      const btnRec = document.getElementById('btn-rec');
+      if (!esteInregistrare) {
+        bucatiVideo = [];
+        try {
+          mediaRecorder = new MediaRecorder(streamGlobal, { mimeType: 'video/webm' });
+        } catch (e) {
+          mediaRecorder = new MediaRecorder(streamGlobal);
+        }
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) bucatiVideo.push(event.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(bucatiVideo, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          const dataAcum = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
+          a.download = `BrancoveniGuard_${dataAcum}.webm`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { document.body.removeChild(a); window.URL.revokeObjectURL(url); }, 100);
+          logStatus.innerText = "Video salvat în folderul Descărcări (Downloads)!";
+        };
+        mediaRecorder.start();
+        esteInregistrare = true;
+        btnRec.classList.add('recording');
+        btnRec.innerText = "⏹️ Oprește și Salvează";
+        logStatus.innerText = "🔴 Se înregistrează video...";
+      } else {
+        mediaRecorder.stop();
+        esteInregistrare = false;
+        btnRec.classList.remove('recording');
+        btnRec.innerText = "⏺️ 4. Înregistrează Video";
+      }
+    }
+
+    async function pornesteDetectieAI() {
+      const btnAi = document.getElementById('btn-ai');
+      if (detectieActiva) {
+        detectieActiva = false;
+        btnAi.innerText = "🚦 3. Detecție Trafic AI";
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        logStatus.innerText = "Detecția AI a fost oprită.";
+        return;
+      }
+      btnAi.disabled = true;
+      logStatus.innerText = "Se încarcă modelul AI...";
+      if (!modelAI) modelAI = await cocoSsd.load();
+      btnAi.disabled = false;
+      detectieActiva = true;
+      btnAi.innerText = "🛑 Oprește AI";
+      logStatus.innerText = "Detecție AI activă!";
+      buclaDetectie();
+    }
+
+    async function buclaDetectie() {
+      if (!detectieActiva) return;
+      const predictii = await modelAI.detect(video);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const traduceri = {
+        "traffic light": "SEMAFOR", "stop sign": "INDICATOR STOP",
+        "car": "MAȘINĂ", "truck": "CAMION", "bus": "AUTOBUZ",
+        "motorcycle": "MOTOCICLETĂ", "bicycle": "BICICLETĂ", "person": "PIETON"
+      };
+      predictii.forEach(pred => {
+        if (pred.score > 0.50) {
+          const [x, y, width, height] = pred.bbox;
+          const eticheta = traduceri[pred.class] || pred.class.toUpperCase();
+          const procent = Math.round(pred.score * 100);
+          ctx.strokeStyle = (pred.class === "stop sign" || pred.class === "traffic light") ? "#ffff00" : "#00ff88";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x, y, width, height);
+          ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+          ctx.fillRect(x, y > 25 ? y - 25 : y, width, 25);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`${eticheta} (${procent}%)`, x + 5, y > 25 ? y - 7 : y + 18);
+        }
+      });
+      requestAnimationFrame(buclaDetectie);
+    }
+
+    function sunetAlerta() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    function calculeazaDistanta(lat1, lon1, lat2, lon2) {
+      const R = 6371e3;
+      const rad = Math.PI / 180;
+      const dLat = (lat2 - lat1) * rad;
+      const dLon = (lon2 - lon1) * rad;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return Math.round(R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))));
+    }
+
+    function pornesteRadarGPS() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      sunetAlerta();
+      const statusEl = document.getElementById('radar-status');
+      const box = document.getElementById('radar-box');
+      if (!("geolocation" in navigator)) {
+        statusEl.innerText = "Eroare: Telefonul nu are GPS!";
+        return;
+      }
+
