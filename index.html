@@ -4,58 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Truck Guard PRO v22</title>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
   <style>
     :root { --bg: #070b14; --card: #101726; --accent: #00f0ff; --green: #10b981; --red: #ef4444; --warn: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
     body.hud { transform: scaleX(-1); }
     #lic-scr { position: fixed; inset: 0; background: radial-gradient(circle at top, #1e293b, #070b14); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .lic-card { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 28px 22px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    .lic-card { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 28px 22px; max-width: 400px; width: 100%; text-align: center; }
     .badge { display: inline-block; background: linear-gradient(90deg, #00f0ff, #3b82f6); color: #000; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
     .lic-in { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; text-align: center; margin: 14px 0; text-transform: uppercase; }
     .btn-act { width: 100%; padding: 14px; border-radius: 10px; border: none; font-weight: 700; font-size: 15px; background: linear-gradient(90deg, #00f0ff, #2563eb); color: #000; cursor: pointer; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0d1322; border-bottom: 1px solid #1e293b; gap: 8px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0d1322; border-bottom: 1px solid #1e293b; }
     .brand { font-weight: 900; font-size: 15px; }
     .brand span { color: var(--accent); }
-    .hdr-controls { display: flex; align-items: center; gap: 6px; }
     select.lang-sel { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-    .pill { font-size: 11px; background: rgba(16,185,129,0.15); color: var(--green); padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); cursor: pointer; font-weight: 700; }
     .wrap { max-width: 720px; width: 100%; margin: 0 auto; padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
     .vframe { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
-    video, canvas#c { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    canvas#c { pointer-events: none; z-index: 2; }
-    .rec-b { position: absolute; top: 10px; left: 10px; z-index: 3; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; display: none; }
+    video { width: 100%; height: 100%; object-fit: cover; }
     .cockpit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .instrument { background: var(--card); border: 1px solid #1e293b; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .inst-title { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-    .speed-dial { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #0f172a 60%, #1e293b 100%); border: 4px solid var(--accent); box-shadow: 0 0 20px rgba(0, 240, 255, 0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; }
-    .speed-dial.fast { border-color: var(--warn); box-shadow: 0 0 25px rgba(245, 158, 11, 0.4); }
-    .speed-dial.danger { border-color: var(--red); box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); }
-    .spd-num { font-size: 36px; font-weight: 900; line-height: 1; color: #fff; }
-    .spd-unit { font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 2px; }
-    .g-pill { margin-top: 6px; font-size: 11px; color: var(--muted); background: #090d16; padding: 2px 8px; border-radius: 10px; }
+    .instrument { background: var(--card); border: 1px solid #1e293b; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; }
+    .inst-title { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .speed-dial { width: 120px; height: 120px; border-radius: 50%; background: #0f172a; border: 4px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .speed-dial.fast { border-color: var(--warn); }
+    .speed-dial.danger { border-color: var(--red); }
+    .spd-num { font-size: 36px; font-weight: 900; color: #fff; }
+    .spd-unit { font-size: 11px; color: var(--accent); font-weight: 700; }
     .sonar-wrap { position: relative; width: 120px; height: 120px; border-radius: 50%; background: #051410; border: 2px solid #10b981; overflow: hidden; }
-    .sonar-grid { position: absolute; inset: 0; background: radial-gradient(circle, transparent 30%, rgba(16,185,129,0.2) 31%, transparent 32%, transparent 65%, rgba(16,185,129,0.2) 66%, transparent 67%); }
     .sonar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.5) 0deg, transparent 70deg); animation: sweep 2.5s linear infinite; display: none; }
     .sonar-wrap.active .sonar-sweep { display: block; }
     @keyframes sweep { to { transform: rotate(360deg); } }
-    .sonar-center { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; background: #00f0ff; border-radius: 50%; transform: translate(-50%, -50%); z-index: 3; }
-    .radar-blip { position: absolute; top: 25%; left: 50%; width: 12px; height: 12px; background: #ef4444; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px #ef4444; display: none; z-index: 4; animation: blink 0.6s infinite; }
-    @keyframes blink { 50% { opacity: 0.2; } }
+    .radar-blip { position: absolute; top: 25%; left: 50%; width: 12px; height: 12px; background: #ef4444; border-radius: 50%; transform: translate(-50%, -50%); display: none; }
     .dist-badge { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--green); }
-    .rban { background: var(--card); border: 1px solid #1e293b; border-left: 4px solid var(--green); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-    .rban.alerta { background: rgba(239,68,68,0.25); border-color: var(--red); border-left-width: 6px; }
+    .rban { background: var(--card); border: 1px solid #1e293b; border-left: 4px solid var(--green); border-radius: 12px; padding: 12px 14px; }
+    .rban.alerta { background: rgba(239,68,68,0.25); border-color: var(--red); }
     .rtitle { font-size: 13px; font-weight: 700; color: var(--green); }
     .rban.alerta .rtitle { color: #fca5a5; }
-    .rsub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .agrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .btn { background: var(--card); border: 1px solid #1e293b; color: var(--text); padding: 13px 8px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn:disabled { opacity: 0.4; }
     .btn-pri { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; }
-    .btn-act-st { border-color: var(--accent); background: rgba(0,240,255,0.12); color: var(--accent); }
-    .btn-dng { background: rgba(239,68,68,0.15); border-color: var(--red); color: #fca5a5; }
     .btn-demo { border-color: #f59e0b; color: #fbbf24; }
   </style>
 </head>
@@ -66,50 +52,71 @@
       <h2>TRUCK GUARD PRO</h2>
       <p style="font-size:13px;color:var(--muted);margin-top:6px;">Introdu cheia de licență pentru activare</p>
       <input type="text" id="lic-key" class="lic-in" value="TRUCK-GUARD-PRO-2026">
-      <button class="btn-act" onclick="verLic()">ACTIVEAZĂ LICENȚA PRO</button>
-      <p id="lic-err" style="color:#ef4444;font-size:12px;margin-top:8px;display:none;">Cheie invalidă!</p>
+      <button class="btn-act" onclick="document.getElementById('lic-scr').style.display='none'">ACTIVEAZĂ LICENȚA PRO</button>
     </div>
   </div>
   <header>
     <div class="brand">🚛 TRUCK <span>GUARD PRO</span></div>
-    <div class="hdr-controls">
-      <select id="lang-select" class="lang-sel" onchange="schimbaLimba()">
-        <option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option>
-        <option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option>
-        <option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option><option value="bg">🇧🇬 BG</option>
-        <option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option>
-        <option value="cs">🇨🇿 CS</option><option value="sk">🇸🇰 SK</option><option value="hr">🇭🇷 HR</option>
-        <option value="sr">🇷🇸 SR</option><option value="uk">🇺🇦 UK</option><option value="pt">🇵🇹 PT</option>
-        <option value="el">🇬🇷 EL</option><option value="sv">🇸🇪 SV</option>
-      </select>
-      <div class="pill" id="voice-pill" onclick="toggleVoice()">🔊 ON</div>
-    </div>
+    <select id="lang-select" class="lang-sel" onchange="schimbaLimba()">
+      <option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option>
+      <option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option>
+      <option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option><option value="bg">🇧🇬 BG</option>
+      <option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option>
+      <option value="cs">🇨🇿 CS</option><option value="sk">🇸🇰 SK</option><option value="hr">🇭🇷 HR</option>
+      <option value="sr">🇷🇸 SR</option><option value="uk">🇺🇦 UK</option><option value="pt">🇵🇹 PT</option>
+      <option value="el">🇬🇷 EL</option><option value="sv">🇸🇪 SV</option>
+    </select>
   </header>
   <div class="wrap">
-    <div class="vframe">
-      <div class="rec-b" id="rec-b">● REC BLACKBOX</div>
-      <video id="v" autoplay playsinline muted></video>
-      <canvas id="c"></canvas>
-    </div>
+    <div class="vframe"><video id="v" autoplay playsinline muted></video></div>
     <div class="cockpit-grid">
       <div class="instrument">
         <div class="inst-title" id="lbl-spd">Vitezometru GPS</div>
         <div class="speed-dial" id="spd-dial"><div class="spd-num" id="vit">0</div><div class="spd-unit">KM/H</div></div>
-        <div class="g-pill">G-Force: <strong id="gf">1.0</strong> G</div>
       </div>
       <div class="instrument">
         <div class="inst-title" id="lbl-rad">Radar Sonar 360°</div>
-        <div class="sonar-wrap" id="sonar"><div class="sonar-grid"></div><div class="sonar-sweep"></div><div class="sonar-center"></div><div class="radar-blip" id="blip"></div></div>
+        <div class="sonar-wrap" id="sonar"><div class="sonar-sweep"></div><div class="radar-blip" id="blip"></div></div>
         <div class="dist-badge" id="dist-lbl">Radar Oprit</div>
       </div>
     </div>
-    <div class="rban" id="r-box">
-      <div><div class="rtitle" id="r-stat">Sistem Pregătit</div><div class="rsub" id="r-sub">Pornește Radarul GPS sau Simulare</div></div>
-      <div style="font-size:20px;">🛡️</div>
-    </div>
+    <div class="rban" id="r-box"><div class="rtitle" id="r-stat">Sistem Pregătit — Apasă Simulare sau Radar GPS</div></div>
     <div class="agrid">
       <button class="btn btn-pri" id="b-cam" onclick="startCam()">📷 1. Cameră Video</button>
-      <button class="btn" id="b-gps" onclick="startGPS()">📡 2. Radar GPS Live</button>
-      <button class="btn" id="b-ai" onclick="toggleAI()" disabled>🚦 3. Detecție AI</button>
-      <button class="btn" id="b-rec" onclick="toggleRec()" disabled>⏺️ 4. BlackBox REC</button>
-      <button class="btn btn-demo" id="b-demo" onclick="toggleDemo()">⚡ Simulare Drum</button>
+      <button class="btn" id="b-gps" onclick="startGPS()">📡 2. Radar GPS + Voce</button>
+      <button class="btn btn-demo" id="b-demo" onclick="toggleDemo()">⚡ 3. Simulare Drum</button>
+      <button class="btn" id="b-hud" onclick="document.body.classList.toggle('hud')">🚘 4. Mod HUD Parbriz</button>
+    </div>
+  </div>
+  <script>
+    const TXT = {
+      ro: { tts: "ro-RO", alert: "Atenție! Radar în față! Redu viteza!", safe: "Drum liber - Monitorizare activă" },
+      en: { tts: "en-US", alert: "Warning! Speed camera ahead! Slow down!", safe: "Road clear - Monitoring active" },
+      de: { tts: "de-DE", alert: "Achtung! Blitzer voraus! Geschwindigkeit reduzieren!", safe: "Freie Fahrt - Überwachung aktiv" },
+      fr: { tts: "fr-FR", alert: "Attention! Radar devant vous! Ralentissez!", safe: "Route dégagée - Surveillance active" },
+      es: { tts: "es-ES", alert: "Atención! Radar adelante! Reduzca la velocidad!", safe: "Camino despejado" },
+      it: { tts: "it-IT", alert: "Attenzione! Autovelox davanti! Rallentare!", safe: "Strada libera" },
+      hu: { tts: "hu-HU", alert: "Figyelem! Traffipax elöl! Lassítson!", safe: "Szabad út" },
+      pl: { tts: "pl-PL", alert: "Uwaga! Fotoradar przed tobą! Zwolnij!", safe: "Droga wolna" },
+      bg: { tts: "bg-BG", alert: "Внимание! Радар отпред! Намалете скоростта!", safe: "Свободен път" },
+      ru: { tts: "ru-RU", alert: "Внимание! Впереди камера! Снизьте скорость!", safe: "Дорога свободна" },
+      tr: { tts: "tr-TR", alert: "Dikkat! İleride hız radarı var! Yavaşlayın!", safe: "Yol açık" },
+      nl: { tts: "nl-NL", alert: "Waarschuwing! Flitspaal vooruit! Vertraag!", safe: "Vrije weg" },
+      cs: { tts: "cs-CZ", alert: "Pozor! Radar vpředu! Zpomalte!", safe: "Volná cesta" },
+      sk: { tts: "sk-SK", alert: "Pozor! Radar vpredu! Spomaľte!", safe: "Voľná cesta" },
+      hr: { tts: "hr-HR", alert: "Upozorenje! Kamera za brzinu ispred!", safe: "Slobodan put" },
+      sr: { tts: "sr-RS", alert: "Pažnja! Radar ispred vas! Usporite!", safe: "Slobodan put" },
+      uk: { tts: "uk-UA", alert: "Увага! Попереду радар! Знизьте швидкість!", safe: "Дорога вільна" },
+      pt: { tts: "pt-PT", alert: "Atenção! Radar à frente! Reduza a velocidade!", safe: "Estrada livre" },
+      el: { tts: "el-GR", alert: "Προσοχή! Ραντάρ ταχύτητας μπροστά!", safe: "Ελεύθερος δρόμος" },
+      sv: { tts: "sv-SE", alert: "Varning! Fartkamera framöver! Sakta ner!", safe: "Fri väg" }
+    };
+    let lang = "ro", demo = null, lastV = 0;
+    function schimbaLimba() { lang = document.getElementById("lang-select").value; speak(TXT[lang].safe); }
+    function speak(t) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = TXT[lang].tts; window.speechSynthesis.speak(u);
+    }
+    function updUI(kmh, dist, name) {
+      document.getElementById("vit").innerText = kmh;
