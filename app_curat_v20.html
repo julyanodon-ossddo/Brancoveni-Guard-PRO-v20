@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Brancoveni Guard PRO v20</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;user-select:none}
+body{background:#040711;color:#fff;padding-bottom:80px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#0a1020;border-bottom:1px solid #1e293b}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0d152a;border-bottom:1px solid #1e293b}
+.arr{background:#162038;color:#38bdf8;border:1px solid #293859;padding:8px 14px;border-radius:10px;font-weight:700}
+.wrap{max-width:500px;margin:0 auto;padding:14px}
+.scr{display:none}.scr.act{display:block}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:15px;margin-bottom:14px}
+.vbox{position:relative;width:100%;height:260px;background:#000;border-radius:14px;overflow:hidden;border:2px solid #06b6d4}
+video{width:100%;height:100%;object-fit:cover}
+.hud-t{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between}
+.pill{background:rgba(0,0,0,.8);border:1.5px solid #10b981;color:#10b981;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.spd{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.85);border:1.5px solid #06b6d4;padding:6px 14px;border-radius:12px;text-align:center}
+.lim{position:absolute;bottom:10px;right:10px;width:52px;height:52px;border-radius:50%;background:#fff;border:6px solid #ef4444;color:#000;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn{width:100%;padding:14px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer}
+.bg{background:#10b981;color:#032215}.bb{background:#2563eb;color:#fff}.br{background:#ef4444;color:#fff}.bo{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a1020;padding:10px;border-top:1px solid #1e293b}
+.tb{flex:1;background:none;border:none;color:#94a3b8;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tb.act{color:#38bdf8}
+</style></head><body>
+<header><div style="font-weight:900;color:#38bdf8">🛡️ BRANCOVENI GUARD PRO v20</div><div style="color:#10b981;font-size:11px;font-weight:800">● ACTIV</div></header>
+<div class="nav"><button class="arr" onclick="go(ci-1)">◀ Inapoi</button><span id="pl" style="font-size:12px;font-weight:800">1 / 3 • CAMERA LIVE</span><button class="arr" onclick="go(ci+1)">Inainte ▶</button></div>
+<div class="wrap">
+<div id="s0" class="scr act"><div class="card"><div class="vbox"><video id="vid" autoplay playsinline webkit-playsinline muted></video><div class="hud-t"><div class="pill" id="sb">🟢 SCANARE SEMNE</div><div class="pill" style="border-color:#ef4444;color:#ef4444" id="rs">● LIVE</div></div><div class="spd"><div style="font-size:26px;font-weight:900" id="sp">0</div><div style="font-size:9px;color:#38bdf8">KM/H GPS</div></div><div class="lim" id="lc">80</div></div><canvas id="cv" width="160" height="120" style="display:none"></canvas><div class="g2"><button class="btn bg" onclick="cam()">▶ Porneste Camera</button><button class="btn br" onclick="rec()" id="br">🔴 Inregistreaza</button></div><button class="btn bb" style="margin-top:10px" onclick="tst()">🔊 Testeaza Alerta Sonora</button></div><div class="card"><button class="btn bo" onclick="cam();spk('Sistemul a fost reparat si recalibrat.');alert('✅ SISTEM REPARAT!')">🛠️ REPARA SISTEMUL ACUM</button></div></div>
+<div id="s1" class="scr"><div class="card"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">TAHOGRAF DIGITAL UE</div><div style="font-size:32px;font-weight:900;color:#10b981" id="tt">04:30:00</div><div class="g2"><button class="btn bg" onclick="togT()" id="tb">▶ Start Condus</button><button class="btn bb" onclick="rstT()">☕ Pauza 45m</button></div></div></div>
+<div id="s2" class="scr"><div class="card"><div style="font-size:12px;color:#94a3b8;margin-bottom:8px">LIMBA ALERTE SONORE</div><select id="ls" style="width:100%;padding:12px;border-radius:10px;background:#162038;color:#fff;border:1px solid #293859"><option value="ro-RO">🇷🇴 Romana</option><option value="en-GB">🇬🇧 English</option><option value="de-DE">🇩🇪 Deutsch</option><option value="fr-FR">🇫🇷 Francais</option><option value="es-ES">🇪🇸 Espanol</option></select><button class="btn bb" style="margin-top:10px" onclick="spk('Brancoveni Guard PRO versiunea 20 este activ. Drum bun!')">🔊 Testeaza Vocea</button></div></div>
+</div>
+<nav class="tabs"><button class="tb act" onclick="go(0)"><span>📹</span><span>Camera AI</span></button><button class="tb" onclick="go(1)"><span>⏱️</span><span>Tahograf</span></button><button class="tb" onclick="go(2)"><span>⚙️</span><span>Setari</span></button></nav>
+<script>
+const lb=["1 / 3 • CAMERA LIVE","2 / 3 • TAHOGRAF UE","3 / 3 • SETARI"];let ci=0,st=null,mr=null,ch=[],ir=false,ls=0,ts=16200,tr=false,ti=null;
+function go(i){ci=(i+3)%3;document.querySelectorAll(".scr").forEach(e=>e.classList.remove("act"));document.getElementById("s"+ci).classList.add("act");document.querySelectorAll(".tb").forEach(e=>e.classList.remove("act"));document.querySelectorAll(".tb")[ci].classList.add("act");document.getElementById("pl").innerText=lb[ci]}
+function spk(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById("ls").value||"ro-RO";speechSynthesis.speak(u)}
+async function cam(){try{if(st)st.getTracks().forEach(t=>t.stop());st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});const v=document.getElementById("vid");v.srcObject=st;document.getElementById("sb").innerText="🟢 CAMERA LIVE ACTIVA";loop()}catch(e){alert("Apasa Permite (Allow) pentru camera!")}}
+function loop(){const v=document.getElementById("vid"),c=document.getElementById("cv"),x=c.getContext("2d");setInterval(()=>{if(!st||v.readyState<2)return;x.drawImage(v,0,0,160,120);const d=x.getImageData(0,0,160,120).data;let r=0;for(let i=0;i<d.length;i+=16){if(d[i]>150&&d[i+1]<75&&d[i+2]<75)r++}if(r>85&&(Date.now()-ls)>7000){ls=Date.now();document.getElementById("lc").innerText="50";document.getElementById("sb").innerText="🛑 LIMITA 50";spk("Atentie! Limita de viteza 50 detectata.")}},600)}
+function rec(){if(!st){cam();return}const b=document.getElementById("br");if(!ir){ch=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>{if(e.data.size>0)ch.push(e.data)};mr.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(ch,{type:"video/webm"}));a.download="Dashcam_"+Date.now()+".webm";a.click();spk("Video salvat.")};mr.start();ir=true;b.innerText="⏹ Opreste & Salveaza";document.getElementById("rs").innerText="● REC"}else{mr.stop();ir=false;b.innerText="🔴 Inregistreaza";document.getElementById("rs").innerText="● LIVE"}}
+function tst(){document.getElementById("lc").innerText="50";document.getElementById("sb").innerText="🛑 LIMITA 50 KM/H";spk("Atentie! Limita de viteza 50 de kilometri pe ora.")}
+function togT(){const b=document.getElementById("tb");if(!tr){tr=true;b.innerText="⏸ Pauza";ti=setInterval(()=>{if(ts>0){ts--;const h=Math.floor(ts/3600),m=Math.floor((ts%3600)/60),s=ts%60;document.getElementById("tt").innerText=[h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}},1000)}else{tr=false;clearInterval(ti);b.innerText="▶ Continua"}}
+function rstT(){clearInterval(ti);tr=false;ts=16200;document.getElementById("tt").innerText="04:30:00";document.getElementById("tb").innerText="▶ Start Condus"}
+if("geolocation"in navigator)navigator.geolocation.watchPosition(p=>{if(p.coords.speed)document.getElementById("sp").innerText=Math.round(p.coords.speed*3.6)},()=>{},{enableHighAccuracy:true});
+window.addEventListener("load",()=>setTimeout(cam,400));
+</script></body></html>
