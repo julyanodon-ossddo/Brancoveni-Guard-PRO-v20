@@ -1,122 +1,93 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Truck Guard PRO v22</title>
-  <style>
-    :root { --bg: #070b14; --card: #101726; --accent: #00f0ff; --green: #10b981; --red: #ef4444; --warn: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    body.hud { transform: scaleX(-1); }
-    #lic-scr { position: fixed; inset: 0; background: radial-gradient(circle at top, #1e293b, #070b14); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .lic-card { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 28px 22px; max-width: 400px; width: 100%; text-align: center; }
-    .badge { display: inline-block; background: linear-gradient(90deg, #00f0ff, #3b82f6); color: #000; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
-    .lic-in { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; text-align: center; margin: 14px 0; text-transform: uppercase; }
-    .btn-act { width: 100%; padding: 14px; border-radius: 10px; border: none; font-weight: 700; font-size: 15px; background: linear-gradient(90deg, #00f0ff, #2563eb); color: #000; cursor: pointer; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0d1322; border-bottom: 1px solid #1e293b; }
-    .brand { font-weight: 900; font-size: 15px; }
-    .brand span { color: var(--accent); }
-    select.lang-sel { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-    .wrap { max-width: 720px; width: 100%; margin: 0 auto; padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .vframe { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
-    video { width: 100%; height: 100%; object-fit: cover; }
-    .cockpit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .instrument { background: var(--card); border: 1px solid #1e293b; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; }
-    .inst-title { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
-    .speed-dial { width: 120px; height: 120px; border-radius: 50%; background: #0f172a; border: 4px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .speed-dial.fast { border-color: var(--warn); }
-    .speed-dial.danger { border-color: var(--red); }
-    .spd-num { font-size: 36px; font-weight: 900; color: #fff; }
-    .spd-unit { font-size: 11px; color: var(--accent); font-weight: 700; }
-    .sonar-wrap { position: relative; width: 120px; height: 120px; border-radius: 50%; background: #051410; border: 2px solid #10b981; overflow: hidden; }
-    .sonar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.5) 0deg, transparent 70deg); animation: sweep 2.5s linear infinite; display: none; }
-    .sonar-wrap.active .sonar-sweep { display: block; }
-    @keyframes sweep { to { transform: rotate(360deg); } }
-    .radar-blip { position: absolute; top: 25%; left: 50%; width: 12px; height: 12px; background: #ef4444; border-radius: 50%; transform: translate(-50%, -50%); display: none; }
-    .dist-badge { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--green); }
-    .rban { background: var(--card); border: 1px solid #1e293b; border-left: 4px solid var(--green); border-radius: 12px; padding: 12px 14px; }
-    .rban.alerta { background: rgba(239,68,68,0.25); border-color: var(--red); }
-    .rtitle { font-size: 13px; font-weight: 700; color: var(--green); }
-    .rban.alerta .rtitle { color: #fca5a5; }
-    .agrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .btn { background: var(--card); border: 1px solid #1e293b; color: var(--text); padding: 13px 8px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn-pri { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; }
-    .btn-demo { border-color: #f59e0b; color: #fbbf24; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Truck Guard PRO v22</title>
+<style>
+:root{--bg:#070b14;--card:#101726;--acc:#00f0ff;--grn:#10b981;--red:#ef4444;--wrn:#f59e0b;--txt:#f8fafc;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
+body.hud{transform:scaleX(-1)}
+#lic{position:fixed;inset:0;background:radial-gradient(circle at top,#1e293b,#070b14);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lcard{background:var(--card);border:1px solid #1e293b;border-radius:16px;padding:28px 22px;max-width:400px;width:100%;text-align:center}
+.bdg{display:inline-block;background:linear-gradient(90deg,#00f0ff,#3b82f6);color:#000;font-weight:800;font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.lin{width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;text-align:center;margin:14px 0}
+.bact{width:100%;padding:14px;border-radius:10px;border:none;font-weight:700;font-size:15px;background:linear-gradient(90deg,#00f0ff,#2563eb);color:#000;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0d1322;border-bottom:1px solid #1e293b}
+.brand{font-weight:900;font-size:15px}.brand span{color:var(--acc)}
+select{background:#1e293b;color:#fff;border:1px solid #334155;padding:5px 8px;border-radius:8px;font-size:12px;font-weight:700}
+.wrap{max-width:720px;width:100%;margin:0 auto;padding:10px;flex:1;display:flex;flex-direction:column;gap:10px}
+.vf{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #1e293b}
+video{width:100%;height:100%;object-fit:cover}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inst{background:var(--card);border:1px solid #1e293b;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.it{font-size:10px;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+.sd{width:115px;height:115px;border-radius:50%;background:#0f172a;border:4px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sd.fast{border-color:var(--wrn)}.sd.danger{border-color:var(--red)}
+.sn{font-size:34px;font-weight:900}.su{font-size:11px;color:var(--acc);font-weight:700}
+.sw{position:relative;width:115px;height:115px;border-radius:50%;background:#051410;border:2px solid #10b981;overflow:hidden}
+.ss{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(16,185,129,.5) 0deg,transparent 70deg);animation:swp 2.5s linear infinite;display:none}
+.sw.active .ss{display:block}@keyframes swp{to{transform:rotate(360deg)}}
+.blp{position:absolute;top:25%;left:50%;width:12px;height:12px;background:#ef4444;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.db{margin-top:6px;font-size:12px;font-weight:700;color:var(--grn)}
+.rb{background:var(--card);border:1px solid #1e293b;border-left:4px solid var(--grn);border-radius:12px;padding:12px 14px}
+.rb.alerta{background:rgba(239,68,68,.25);border-color:var(--red)}
+.rt{font-size:13px;font-weight:700;color:var(--grn)}.rb.alerta .rt{color:#fca5a5}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:var(--card);border:1px solid #1e293b;color:var(--txt);padding:13px 8px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer}
+.bp{background:linear-gradient(135deg,#0284c7,#2563eb);border:none}.bd{border-color:#f59e0b;color:#fbbf24}
+</style>
 </head>
 <body>
-  <div id="lic-scr">
-    <div class="lic-card">
-      <div class="badge">TRUCK GUARD PRO • 20 LIMBI</div>
-      <h2>TRUCK GUARD PRO</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:6px;">Introdu cheia de licență pentru activare</p>
-      <input type="text" id="lic-key" class="lic-in" value="TRUCK-GUARD-PRO-2026">
-      <button class="btn-act" onclick="document.getElementById('lic-scr').style.display='none'">ACTIVEAZĂ LICENȚA PRO</button>
-    </div>
-  </div>
-  <header>
-    <div class="brand">🚛 TRUCK <span>GUARD PRO</span></div>
-    <select id="lang-select" class="lang-sel" onchange="schimbaLimba()">
-      <option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option>
-      <option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option>
-      <option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option><option value="bg">🇧🇬 BG</option>
-      <option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option>
-      <option value="cs">🇨🇿 CS</option><option value="sk">🇸🇰 SK</option><option value="hr">🇭🇷 HR</option>
-      <option value="sr">🇷🇸 SR</option><option value="uk">🇺🇦 UK</option><option value="pt">🇵🇹 PT</option>
-      <option value="el">🇬🇷 EL</option><option value="sv">🇸🇪 SV</option>
-    </select>
-  </header>
-  <div class="wrap">
-    <div class="vframe"><video id="v" autoplay playsinline muted></video></div>
-    <div class="cockpit-grid">
-      <div class="instrument">
-        <div class="inst-title">Vitezometru GPS</div>
-        <div class="speed-dial" id="spd-dial"><div class="spd-num" id="vit">0</div><div class="spd-unit">KM/H</div></div>
-      </div>
-      <div class="instrument">
-        <div class="inst-title">Radar Sonar 360°</div>
-        <div class="sonar-wrap" id="sonar"><div class="sonar-sweep"></div><div class="radar-blip" id="blip"></div></div>
-        <div class="dist-badge" id="dist-lbl">Radar Oprit</div>
-      </div>
-    </div>
-    <div class="rban" id="r-box"><div class="rtitle" id="r-stat">Sistem Pregătit — Apasă Simulare sau Radar GPS</div></div>
-    <div class="agrid">
-      <button class="btn btn-pri" id="b-cam" onclick="startCam()">📷 1. Cameră Video</button>
-      <button class="btn" id="b-gps" onclick="startGPS()">📡 2. Radar GPS + Voce</button>
-      <button class="btn btn-demo" id="b-demo" onclick="toggleDemo()">⚡ 3. Simulare Drum</button>
-      <button class="btn" id="b-hud" onclick="document.body.classList.toggle('hud')">🚘 4. Mod HUD Parbriz</button>
-    </div>
-  </div>
-  <script>
-    const TXT = {
-      ro: { tts: "ro-RO", alert: "Atenție! Radar în față! Redu viteza!", safe: "Drum liber - Monitorizare activă" },
-      en: { tts: "en-US", alert: "Warning! Speed camera ahead! Slow down!", safe: "Road clear - Monitoring active" },
-      de: { tts: "de-DE", alert: "Achtung! Blitzer voraus! Geschwindigkeit reduzieren!", safe: "Freie Fahrt - Überwachung aktiv" },
-      fr: { tts: "fr-FR", alert: "Attention! Radar devant vous! Ralentissez!", safe: "Route dégagée - Surveillance active" },
-      es: { tts: "es-ES", alert: "Atención! Radar adelante! Reduzca la velocidad!", safe: "Camino despejado" },
-      it: { tts: "it-IT", alert: "Attenzione! Autovelox davanti! Rallentare!", safe: "Strada libera" },
-      hu: { tts: "hu-HU", alert: "Figyelem! Traffipax elöl! Lassítson!", safe: "Szabad út" },
-      pl: { tts: "pl-PL", alert: "Uwaga! Fotoradar przed tobą! Zwolnij!", safe: "Droga wolna" },
-      bg: { tts: "bg-BG", alert: "Внимание! Радар отпред! Намалете скоростта!", safe: "Свободен път" },
-      ru: { tts: "ru-RU", alert: "Внимание! Впереди камера! Снизьте скорость!", safe: "Дорога свободна" },
-      tr: { tts: "tr-TR", alert: "Dikkat! İleride hız radarı var! Yavaşlayın!", safe: "Yol açık" },
-      nl: { tts: "nl-NL", alert: "Waarschuwing! Flitspaal vooruit! Vertraag!", safe: "Vrije weg" },
-      cs: { tts: "cs-CZ", alert: "Pozor! Radar vpředu! Zpomalte!", safe: "Volná cesta" },
-      sk: { tts: "sk-SK", alert: "Pozor! Radar vpredu! Spomaľte!", safe: "Voľná cesta" },
-      hr: { tts: "hr-HR", alert: "Upozorenje! Kamera za brzinu ispred!", safe: "Slobodan put" },
-      sr: { tts: "sr-RS", alert: "Pažnja! Radar ispred vas! Usporite!", safe: "Slobodan put" },
-      uk: { tts: "uk-UA", alert: "Увага! Попереду радар! Знизьте швидкість!", safe: "Дорога вільна" },
-      pt: { tts: "pt-PT", alert: "Atenção! Radar à frente! Reduza a velocidade!", safe: "Estrada livre" },
-      el: { tts: "el-GR", alert: "Προσοχή! Ραντάρ ταχύτητας μπροστά!", safe: "Ελεύθερος δρόμος" },
-      sv: { tts: "sv-SE", alert: "Varning! Fartkamera framöver! Sakta ner!", safe: "Fri väg" }
-    };
-    let lang = "ro", demo = null, lastV = 0;
-    function schimbaLimba() { lang = document.getElementById("lang-select").value; speak(TXT[lang].safe); }
-    function speak(t) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t); u.lang = TXT[lang].tts; window.speechSynthesis.speak(u);
-    }
-    function updUI(kmh, dist, name) {
-      document.getElementById("vit").innerText = kmh;
+<div id="lic"><div class="lcard"><div class="bdg">TRUCK GUARD PRO • 20 LIMBI</div><h2>TRUCK GUARD PRO</h2><input id="lk" class="lin" value="TRUCK-GUARD-PRO-2026"><button class="bact" onclick="document.getElementById('lic').style.display='none'">ACTIVEAZĂ LICENȚA PRO</button></div></div>
+<header><div class="brand">🚛 TRUCK <span>GUARD PRO</span></div><select id="ls" onchange="lang=this.value;speak(TXT[lang].s)"><option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option><option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option><option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option><option value="bg">🇧🇬 BG</option><option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option><option value="cs">🇨🇿 CS</option><option value="sk">🇸🇰 SK</option><option value="hr">🇭🇷 HR</option><option value="sr">🇷🇸 SR</option><option value="uk">🇺🇦 UK</option><option value="pt">🇵🇹 PT</option><option value="el">🇬🇷 EL</option><option value="sv">🇸🇪 SV</option></select></header>
+<div class="wrap">
+<div class="vf"><video id="v" autoplay playsinline muted></video></div>
+<div class="cg">
+<div class="inst"><div class="it">Vitezometru GPS</div><div class="sd" id="sd"><div class="sn" id="vit">0</div><div class="su">KM/H</div></div></div>
+<div class="inst"><div class="it">Radar Sonar 360°</div><div class="sw" id="sn"><div class="ss"></div><div class="blp" id="bl"></div></div><div class="db" id="dl">Radar Oprit</div></div>
+</div>
+<div class="rb" id="rb"><div class="rt" id="rs">Sistem Pregătit — Apasă Simulare sau Radar GPS</div></div>
+<div class="ag">
+<button class="btn bp" id="bc" onclick="startCam()">📷 1. Cameră Video</button>
+<button class="btn" id="bg" onclick="startGPS()">📡 2. Radar GPS + Voce</button>
+<button class="btn bd" id="bd" onclick="toggleDemo()">⚡ 3. Simulare Drum</button>
+<button class="btn" onclick="document.body.classList.toggle('hud')">🚘 4. Mod HUD Parbriz</button>
+</div>
+</div>
+<script>
+const TXT={ro:{t:"ro-RO",a:"Atenție! Radar în față! Redu viteza!",s:"Drum liber - Monitorizare activă"},en:{t:"en-US",a:"Warning! Speed camera ahead!",s:"Road clear"},de:{t:"de-DE",a:"Achtung! Blitzer voraus!",s:"Freie Fahrt"},fr:{t:"fr-FR",a:"Attention! Radar devant vous!",s:"Route dégagée"},es:{t:"es-ES",a:"Atención! Radar adelante!",s:"Camino despejado"},it:{t:"it-IT",a:"Attenzione! Autovelox davanti!",s:"Strada libera"},hu:{t:"hu-HU",a:"Figyelem! Traffipax elöl!",s:"Szabad út"},pl:{t:"pl-PL",a:"Uwaga! Fotoradar przed tobą!",s:"Droga wolna"},bg:{t:"bg-BG",a:"Внимание! Радар отпред!",s:"Свободен път"},ru:{t:"ru-RU",a:"Внимание! Впереди камера!",s:"Дорога свободна"},tr:{t:"tr-TR",a:"Dikkat! İleride radar var!",s:"Yol açık"},nl:{t:"nl-NL",a:"Waarschuwing! Flitspaal vooruit!",s:"Vrije weg"},cs:{t:"cs-CZ",a:"Pozor! Radar vpředu!",s:"Volná cesta"},sk:{t:"sk-SK",a:"Pozor! Radar vpredu!",s:"Voľná cesta"},hr:{t:"hr-HR",a:"Upozorenje! Kamera ispred!",s:"Slobodan put"},sr:{t:"sr-RS",a:"Pažnja! Radar ispred vas!",s:"Slobodan put"},uk:{t:"uk-UA",a:"Увага! Попереду радар!",s:"Дорога вільна"},pt:{t:"pt-PT",a:"Atenção! Radar à frente!",s:"Estrada livre"},el:{t:"el-GR",a:"Προσοχή! Ραντάρ μπροστά!",s:"Ελεύθερος δρόμος"},sv:{t:"sv-SE",a:"Varning! Fartkamera framöver!",s:"Fri väg"}};
+let lang="ro",demo=null,lastV=0;
+function speak(x){if("speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=TXT[lang].t;window.speechSynthesis.speak(u)}}
+function upd(k,d,n){
+document.getElementById("vit").innerText=k;
+document.getElementById("sd").className="sd"+(k>85?" danger":k>50?" fast":"");
+document.getElementById("sn").classList.add("active");
+document.getElementById("dl").innerText=d+" m";
+const b=document.getElementById("rb"),s=document.getElementById("rs"),p=document.getElementById("bl");
+if(d<=500){b.classList.add("alerta");s.innerText="⚠️ "+n+" ("+d+" m)";p.style.display="block";if(Date.now()-lastV>8000){speak(TXT[lang].a);lastV=Date.now()}}
+else{b.classList.remove("alerta");s.innerText=TXT[lang].s+" ("+d+" m)";p.style.display="none"}
+}
+function toggleDemo(){
+if(demo){clearInterval(demo);demo=null;document.getElementById("bd").innerText="⚡ 3. Simulare Drum";return}
+document.getElementById("bd").innerText="🛑 Oprește Simulare";let d=700,k=55;lastV=0;
+demo=setInterval(()=>{k=Math.min(95,k+4);d-=50;if(d<50){d=700;lastV=0}upd(k,d,"Radar DN65")},700);
+}
+async function startCam(){
+try{
+let s;try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}catch(e){s=await navigator.mediaDevices.getUserMedia({video:true})}
+document.getElementById("v").srcObject=s;document.getElementById("bc").innerText="✅ Cameră Activă";
+}catch(e){alert("Permite accesul la cameră din browser!")}
+}
+function startGPS(){
+if(demo)toggleDemo();speak(TXT[lang].s);
+navigator.geolocation.watchPosition(p=>{
+const k=p.coords.speed?Math.round(p.coords.speed*3.6):0,R=6371e3,r=Math.PI/180,la1=p.coords.latitude,lo1=p.coords.longitude,la2=44.3614,lo2=24.2618;
+const a=Math.sin((la2-la1)*r/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin((lo2-lo1)*r/2)**2;
+upd(k,Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))),"Radar Piatra-Olt DN65");
+},()=>alert("Activează locația GPS!"),{enableHighAccuracy:true});
+}
+</script>
+</body>
+</html>
