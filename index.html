@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Truck Guard PRO v24 — 10 Funcții Complete</title>
+<title>Truck Guard PRO v26 — AI Indicatoare & Poliție</title>
 <script src="https://jsdelivr.net"></script>
 <script src="https://jsdelivr.net"></script>
 <style>
@@ -26,15 +25,13 @@ canvas{pointer-events:none;z-index:2}
 .bar{background:#101726;border:1px solid #1e293b;border-left:4px solid #10b981;border-radius:10px;padding:10px;font-size:13px;font-weight:700;margin-bottom:8px;text-align:center}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button{padding:12px 8px;border:1px solid #1e293b;border-radius:10px;font-weight:700;font-size:13px;color:#fff;background:#101726;cursor:pointer}
-button:active{transform:scale(0.97)}
 .act{border-color:#00f0ff;background:rgba(0,240,255,0.15);color:#00f0ff}
 .rec{background:#dc2626!important;border-color:#ef4444!important}
 .sos{background:#991b1b;border-color:#ef4444}
 </style>
 </head>
 <body>
-<div id="lic"><div class="lbox"><h2 style="margin-bottom:10px">🚛 TRUCK GUARD PRO v24</h2><input id="k" value="TRUCK-GUARD-PRO-2026" style="width:100%;text-align:center;margin-bottom:12px"><button onclick="document.getElementById('lic').style.display='none'" style="width:100%;background:#2563eb;border:none;padding:14px">ACTIVEAZĂ LICENȚA PRO</button></div></div>
-
+<div id="lic"><div class="lbox"><h2 style="margin-bottom:10px">🚛 TRUCK GUARD PRO v26</h2><input id="k" value="TRUCK-GUARD-PRO-2026" style="width:100%;text-align:center;margin-bottom:12px"><button onclick="document.getElementById('lic').style.display='none'" style="width:100%;background:#2563eb;border:none;padding:14px">ACTIVEAZĂ LICENȚA PRO</button></div></div>
 <div class="hdr">
   <strong style="font-size:14px">🚛 TRUCK <span style="color:#00f0ff">GUARD PRO</span></strong>
   <select id="ls" onchange="lang=this.value;say(V[lang].s)">
@@ -44,125 +41,97 @@ button:active{transform:scale(0.97)}
     <option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option>
   </select>
 </div>
-
 <div class="vwrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas></div>
-
 <div class="stats">
   <div class="card"><div class="lbl">Viteză GPS</div><div class="val" id="spd">0</div><div class="lbl">KM/H</div></div>
   <div class="card" id="rc"><div class="lbl">Radar Față</div><div class="val" id="dst">--</div><div class="lbl">METRI</div></div>
   <div class="card"><div class="lbl">Tahograf UE</div><div class="val" id="taho" style="font-size:19px;color:#10b981">04:30:00</div><div class="lbl" id="dir">BUSOLĂ: --</div></div>
 </div>
-
-<div class="bar" id="msg">Sistem Pregătit — Alege o funcție din cele 10 butoane</div>
-
+<div class="bar" id="msg">Apasă 1. Cameră Video, apoi 5. Indicatoare & Poliție AI</div>
 <div class="bgrid">
   <button id="b1" onclick="f1_cam()">📷 1. Cameră Video</button>
   <button id="b2" onclick="f2_rec()">⏺️ 2. REC BlackBox</button>
   <button id="b3" onclick="f3_foto()">📸 3. Captură Foto</button>
   <button id="b4" onclick="f4_gps()">📡 4. Radar GPS Live</button>
-  <button id="b5" onclick="f5_ai()">🚦 5. Detecție AI</button>
+  <button id="b5" onclick="f5_ai()">🚨 5. AI Semne & Poliție</button>
   <button id="b6" onclick="f6_taho()">⏱️ 6. Tahograf 4h30</button>
   <button id="b7" onclick="f7_gforce()">🧭 7. Senzor G / GPS</button>
   <button id="b8" onclick="f8_hud()">🚘 8. Mod HUD Parbriz</button>
   <button class="sos" onclick="f9_sos()">🆘 9. Urgență 112</button>
   <button id="b10" onclick="f10_demo()">⚡ 10. Simulare Drum</button>
 </div>
-
 <script>
 const V={
-  ro:{t:"ro-RO",a:"Atenție! Radar în față! Redu viteza!",s:"Sistem activ. Drum bun!"},
-  en:{t:"en-US",a:"Warning! Speed camera ahead!",s:"System active. Have a safe trip!"},
-  de:{t:"de-DE",a:"Achtung! Blitzer voraus!",s:"System aktiv. Gute Fahrt!"},
-  fr:{t:"fr-FR",a:"Attention! Radar devant vous!",s:"Système actif. Bonne route!"},
-  es:{t:"es-ES",a:"Atención! Radar adelante!",s:"Sistema activo. Buen viaje!"},
-  it:{t:"it-IT",a:"Attenzione! Autovelox davanti!",s:"Sistema attivo. Buon viaggio!"},
-  hu:{t:"hu-HU",a:"Figyelem! Traffipax elöl!",s:"Rendszer aktív. Jó utat!"},
-  pl:{t:"pl-PL",a:"Uwaga! Fotoradar przed tobą!",s:"System aktywny. Szerokiej drogi!"},
-  bg:{t:"bg-BG",a:"Внимание! Радар отпред!",s:"Системата е активна!"},
-  ru:{t:"ru-RU",a:"Внимание! Впереди камера!",s:"Система активна!"},
-  tr:{t:"tr-TR",a:"Dikkat! İleride radar var!",s:"Sistem aktif. İyi yolculuklar!"},
-  nl:{t:"nl-NL",a:"Waarschuwing! Flitspaal vooruit!",s:"Systeem actief. Goede reis!"}
+  ro:{t:"ro-RO",a:"Atenție! Radar în față!",s:"Sistem activ. Drum bun!",sign:"Atenție! Indicator rutier!",cop:"Atenție! Posibil echipaj de poliție în față!"},
+  en:{t:"en-US",a:"Warning! Speed camera!",s:"System active!",sign:"Traffic sign detected!",cop:"Warning! Possible police vehicle ahead!"},
+  de:{t:"de-DE",a:"Achtung! Blitzer voraus!",s:"System aktiv!",sign:"Verkehrszeichen erkannt!",cop:"Achtung! Polizeifahrzeug voraus!"},
+  fr:{t:"fr-FR",a:"Attention! Radar!",s:"Système actif!",sign:"Panneau détecté!",cop:"Attention! Véhicule de police!"},
+  es:{t:"es-ES",a:"Atención! Radar!",s:"Sistema activo!",sign:"Señal detectada!",cop:"Atención! Vehículo policial!"},
+  it:{t:"it-IT",a:"Attenzione! Autovelox!",s:"Sistema attivo!",sign:"Segnale rilevato!",cop:"Attenzione! Polizia davanti!"},
+  hu:{t:"hu-HU",a:"Figyelem! Traffipax!",s:"Rendszer aktív!",sign:"Közlekedési tábla!",cop:"Figyelem! Rendőrautó elöl!"},
+  pl:{t:"pl-PL",a:"Uwaga! Fotoradar!",s:"System aktywny!",sign:"Znak drogowy!",cop:"Uwaga! Radiowóz przed tobą!"},
+  bg:{t:"bg-BG",a:"Внимание! Радар!",s:"Системата е активна!",sign:"Пътен знак!",cop:"Внимание! Полиция отпред!"},
+  ru:{t:"ru-RU",a:"Внимание! Камера!",s:"Система активна!",sign:"Дорожный знак!",cop:"Внимание! Полиция впереди!"},
+  tr:{t:"tr-TR",a:"Dikkat! Radar!",s:"Sistem aktif!",sign:"Trafik işareti!",cop:"Dikkat! Polis aracı!"},
+  nl:{t:"nl-NL",a:"Waarschuwing! Flitspaal!",s:"Systeem actief!",sign:"Verkeersbord!",cop:"Waarschuwing! Politie vooruit!"}
 };
-const RADARE=[
-  {n:"Radar Piatra-Olt DN65",la:44.3614,lo:24.2618},
-  {n:"Radar Găneasa Pod Olt",la:44.4152,lo:24.3165},
-  {n:"Radar Slatina Intrare",la:44.4268,lo:24.3410},
-  {n:"Radar Balș DN65",la:44.3515,lo:24.0980},
-  {n:"Control Brâncoveni",la:44.3160,lo:24.3050},
-  {n:"Control Osica",la:44.2580,lo:24.3210}
-];
-let lang="ro",strm=null,mr=null,chk=[],isRec=false,aiMod=null,aiOn=false,tahoSec=16200,tahoTm=null,demoTm=null,spdHist=[],lastD=999999,lastV=0,curCoords="Necunoscut";
+const RADARE=[{n:"Radar Piatra-Olt DN65",la:44.3614,lo:24.2618},{n:"Radar Găneasa Pod Olt",la:44.4152,lo:24.3165},{n:"Radar Slatina Intrare",la:44.4268,lo:24.3410},{n:"Radar Balș DN65",la:44.3515,lo:24.0980},{n:"Control Brâncoveni",la:44.3160,lo:24.3050}];
+let lang="ro",strm=null,mr=null,chk=[],isRec=false,aiMod=null,aiOn=false,tahoSec=16200,tahoTm=null,demoTm=null,spdHist=[],lastD=999999,lastV=0,lastSignV=0,lastCopV=0,curCoords="--";
 const v=document.getElementById("v"),c=document.getElementById("c"),ctx=c.getContext("2d"),msg=document.getElementById("msg");
+const sc=document.createElement("canvas"),sctx=sc.getContext("2d",{willReadFrequently:true});
 
 function say(t){if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=V[lang].t;speechSynthesis.speak(u)}}
 function distM(a,b,d,e){const R=6371e3,r=Math.PI/180,x=(d-a)*r,y=(e-b)*r,z=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(d*r)*Math.sin(y/2)**2;return Math.round(R*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z)))}
 
-// 1. CAMERA VIDEO
 async function f1_cam(){
   try{
     try{strm=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true})}
     catch(e){strm=await navigator.mediaDevices.getUserMedia({video:true})}
     v.srcObject=strm;
-    v.onloadedmetadata=()=>{c.width=v.videoWidth;c.height=v.videoHeight};
+    v.onloadedmetadata=()=>{c.width=v.videoWidth||640;c.height=v.videoHeight||360};
     document.getElementById("b1").classList.add("act");
-    msg.innerText="📷 Camera video este activă!";
-  }catch(e){alert("Permite accesul la cameră din setările browserului!")}
+    msg.innerText="📷 Camera activă! Apasă acum Butonul 5 (AI Semne & Poliție).";
+  }catch(e){alert("Permite accesul la cameră!")}
 }
 
-// 2. REC BLACKBOX
 function f2_rec(){
-  if(!strm){alert("Pornește mai întâi Butonul 1 (Cameră Video)!");return}
+  if(!strm){alert("Pornește Butonul 1!");return}
   const b=document.getElementById("b2");
   if(!isRec){
     chk=[];mr=new MediaRecorder(strm);
     mr.ondataavailable=e=>{if(e.data.size>0)chk.push(e.data)};
-    mr.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chk,{type:"video/webm"}));a.download="TruckGuard_REC_"+Date.now()+".webm";a.click();msg.innerText="✅ Video salvat în Downloads!"};
-    mr.start();isRec=true;b.classList.add("rec");b.innerText="⏹️ Stop & Salvează";msg.innerText="🔴 Se înregistrează video...";
+    mr.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chk,{type:"video/webm"}));a.download="Guard_"+Date.now()+".webm";a.click();msg.innerText="✅ Video salvat!"};
+    mr.start();isRec=true;b.classList.add("rec");b.innerText="⏹️ Stop & Salvează";
   }else{mr.stop();isRec=false;b.classList.remove("rec");b.innerText="⏺️ 2. REC BlackBox"}
 }
 
-// 3. CAPTURA FOTO
 function f3_foto(){
-  if(!strm){alert("Pornește mai întâi Butonul 1 (Cameră Video)!");return}
-  const tmp=document.createElement("canvas");tmp.width=v.videoWidth||640;tmp.height=v.videoHeight||360;
-  tmp.getContext("2d").drawImage(v,0,0,tmp.width,tmp.height);
-  const a=document.createElement("a");a.href=tmp.toDataURL("image/jpeg",0.9);a.download="TruckGuard_FOTO_"+Date.now()+".jpg";a.click();
-  msg.innerText="📸 Poză salvată în Downloads!";
+  if(!strm){alert("Pornește Butonul 1!");return}
+  const t=document.createElement("canvas");t.width=v.videoWidth||640;t.height=v.videoHeight||360;
+  t.getContext("2d").drawImage(v,0,0,t.width,t.height);
+  const a=document.createElement("a");a.href=t.toDataURL("image/jpeg",0.9);a.download="Foto_"+Date.now()+".jpg";a.click();
+  msg.innerText="📸 Poză salvată!";
 }
 
-// 4. RADAR GPS LIVE (CALIBRAT)
-function updRadar(k,d,nume,aproape){
-  document.getElementById("spd").innerText=k;
-  document.getElementById("dst").innerText=d<50000?d:"--";
+function updRadar(k,d,n,ap){
+  document.getElementById("spd").innerText=k;document.getElementById("dst").innerText=d<50000?d:"--";
   const r=document.getElementById("rc");
-  if(d<=500&&aproape){
-    r.classList.add("alerta");msg.innerText="⚠️ "+nume+" ("+d+" m)";
-    if(Date.now()-lastV>8000){say(V[lang].a);lastV=Date.now()}
-  }else{
-    r.classList.remove("alerta");
-    msg.innerText=d<50000?(aproape?"Următorul: "+nume+" ("+d+" m)":"Te îndepărtezi de "+nume):"Drum liber ("+k+" km/h)";
-  }
+  if(d<=500&&ap){r.classList.add("alerta");msg.innerText="⚠️ "+n+" ("+d+" m)";if(Date.now()-lastV>8000){say(V[lang].a);lastV=Date.now()}}
+  else{r.classList.remove("alerta");msg.innerText=d<50000?n+" ("+d+" m)":"Drum liber ("+k+" km/h)"}
 }
+
 function f4_gps(){
-  if(demoTm)f10_demo();
-  say(V[lang].s);document.getElementById("b4").classList.add("act");
+  if(demoTm)f10_demo();say(V[lang].s);document.getElementById("b4").classList.add("act");
   navigator.geolocation.watchPosition(p=>{
-    curCoords=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5);
-    if(p.coords.heading!==null){
-      const dirs=["N","NE","E","SE","S","SV","V","NV"];
-      document.getElementById("dir").innerText="DIRECȚIE: "+dirs[Math.round(p.coords.heading/45)%8];
-    }
+    curCoords=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);
     if(p.coords.accuracy>35)return;
-    let raw=p.coords.speed!==null?Math.round(p.coords.speed*3.6):0;
-    if(raw<4)raw=0;
+    let raw=p.coords.speed!==null?Math.round(p.coords.speed*3.6):0;if(raw<4)raw=0;
     spdHist.push(raw);if(spdHist.length>4)spdHist.shift();
     const avg=Math.round(spdHist.reduce((a,b)=>a+b,0)/spdHist.length);
     let minD=999999,near=null;
     RADARE.forEach(r=>{const d=distM(p.coords.latitude,p.coords.longitude,r.la,r.lo);if(d<minD){minD=d;near=r}});
-    const aproape=minD<=lastD+5;lastD=minD;
-    updRadar(avg,minD,near?near.n:"",aproape);
-  },()=>alert("Activează locația GPS!"),{enableHighAccuracy:true,maximumAge:1000});
+    const ap=minD<=lastD+5;lastD=minD;updRadar(avg,minD,near?near.n:"",ap);
+  },()=>alert("Activează GPS!"),{enableHighAccuracy:true,maximumAge:1000});
 }
 
-// 5. DETECTIE TRAFIC AI
-async function f5_ai(){
+function scanCulori(img,sw,sh){
