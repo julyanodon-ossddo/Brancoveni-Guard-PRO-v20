@@ -1,140 +1,66 @@
 <!DOCTYPE html>
-<html lang="ro"></script>
-</body>
-</html>
-
+<html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Truck Guard PRO v26 — AI Indicatoare & Poliție</title>
+<title>Truck Guard PRO v27</title>
 <script src="https://jsdelivr.net"></script>
 <script src="https://jsdelivr.net"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#070b14;color:#f8fafc;padding:10px;max-width:650px;margin:0 auto}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#070b14;color:#fff;padding:10px;max-width:600px;margin:0 auto}
 body.hud{transform:scaleX(-1)}
-#lic{position:fixed;inset:0;background:#070b14;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
-.lbox{background:#101726;border:1px solid #1e293b;border-radius:16px;padding:24px;width:100%;max-width:380px;text-align:center}
+#lic{position:fixed;inset:0;background:#070b14;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{background:#101726;border:1px solid #1e293b;border-radius:14px;padding:24px;width:100%;text-align:center}
 input,select{padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:#0d1322;padding:8px 12px;border-radius:10px;border:1px solid #1e293b}
-.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid #1e293b}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:#0d1322;padding:8px 12px;border-radius:10px}
+.vf{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 canvas{pointer-events:none;z-index:2}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.card{background:#101726;border:1px solid #1e293b;border-radius:10px;padding:10px 6px;text-align:center}
-.lbl{font-size:10px;color:#94a3b8;text-transform:uppercase}
-.val{font-size:24px;font-weight:900;color:#00f0ff;margin:2px 0}
-.alerta{background:#7f1d1d!important;border-color:#ef4444!important}
-.bar{background:#101726;border:1px solid #1e293b;border-left:4px solid #10b981;border-radius:10px;padding:10px;font-size:13px;font-weight:700;margin-bottom:8px;text-align:center}
-.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{padding:12px 8px;border:1px solid #1e293b;border-radius:10px;font-weight:700;font-size:13px;color:#fff;background:#101726;cursor:pointer}
-.act{border-color:#00f0ff;background:rgba(0,240,255,0.15);color:#00f0ff}
-.rec{background:#dc2626!important;border-color:#ef4444!important}
-.sos{background:#991b1b;border-color:#ef4444}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.cd{background:#101726;border:1px solid #1e293b;border-radius:10px;padding:10px 4px;text-align:center}
+.vl{font-size:22px;font-weight:900;color:#00f0ff}
+.al{background:#7f1d1d!important;border-color:#ef4444!important}
+.br{background:#101726;border-left:4px solid #10b981;border-radius:8px;padding:10px;font-size:13px;font-weight:700;margin-bottom:8px;text-align:center}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{padding:12px 6px;border:1px solid #1e293b;border-radius:10px;font-weight:700;font-size:13px;color:#fff;background:#101726;cursor:pointer}
+.ac{border-color:#00f0ff;background:rgba(0,240,255,0.15);color:#00f0ff}
+.rc{background:#dc2626!important}
 </style>
 </head>
 <body>
-<div id="lic"><div class="lbox"><h2 style="margin-bottom:10px">🚛 TRUCK GUARD PRO v26</h2><input id="k" value="TRUCK-GUARD-PRO-2026" style="width:100%;text-align:center;margin-bottom:12px"><button onclick="document.getElementById('lic').style.display='none'" style="width:100%;background:#2563eb;border:none;padding:14px">ACTIVEAZĂ LICENȚA PRO</button></div></div>
-<div class="hdr">
-  <strong style="font-size:14px">🚛 TRUCK <span style="color:#00f0ff">GUARD PRO</span></strong>
-  <select id="ls" onchange="lang=this.value;say(V[lang].s)">
-    <option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option>
-    <option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option>
-    <option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option><option value="bg">🇧🇬 BG</option>
-    <option value="ru">🇷🇺 RU</option><option value="tr">🇹🇷 TR</option><option value="nl">🇳🇱 NL</option>
-  </select>
+<div id="lic"><div class="box"><h2>🚛 TRUCK GUARD PRO</h2><input id="k" value="TRUCK-GUARD-PRO-2026" style="width:100%;text-align:center;margin:12px 0"><button onclick="document.getElementById('lic').style.display='none'" style="width:100%;background:#2563eb;border:none;padding:14px">ACTIVEAZĂ LICENȚA</button></div></div>
+<div class="hdr"><strong>🚛 TRUCK <span style="color:#00f0ff">GUARD PRO</span></strong><select id="ls" onchange="lang=this.value;say(V[lang].s)"><option value="ro">🇷🇴 RO</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option><option value="hu">🇭🇺 HU</option><option value="pl">🇵🇱 PL</option></select></div>
+<div class="vf"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas></div>
+<div class="st">
+<div class="cd"><small>VITEZĂ</small><div class="vl" id="spd">0</div><small>KM/H</small></div>
+<div class="cd" id="rc"><small>RADAR</small><div class="vl" id="dst">--</div><small>METRI</small></div>
+<div class="cd"><small>TAHOGRAF</small><div class="vl" id="th" style="font-size:18px;color:#10b981">04:30:00</div><small id="dr">G: 1.0</small></div>
 </div>
-<div class="vwrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas></div>
-<div class="stats">
-  <div class="card"><div class="lbl">Viteză GPS</div><div class="val" id="spd">0</div><div class="lbl">KM/H</div></div>
-  <div class="card" id="rc"><div class="lbl">Radar Față</div><div class="val" id="dst">--</div><div class="lbl">METRI</div></div>
-  <div class="card"><div class="lbl">Tahograf UE</div><div class="val" id="taho" style="font-size:19px;color:#10b981">04:30:00</div><div class="lbl" id="dir">BUSOLĂ: --</div></div>
-</div>
-<div class="bar" id="msg">Apasă 1. Cameră Video, apoi 5. AI Semne & Poliție</div>
-<div class="bgrid">
-  <button id="b1" onclick="f1_cam()">📷 1. Cameră Video</button>
-  <button id="b2" onclick="f2_rec()">⏺️ 2. REC BlackBox</button>
-  <button id="b3" onclick="f3_foto()">📸 3. Captură Foto</button>
-  <button id="b4" onclick="f4_gps()">📡 4. Radar GPS Live</button>
-  <button id="b5" onclick="f5_ai()">🚨 5. AI Semne & Poliție</button>
-  <button id="b6" onclick="f6_taho()">⏱️ 6. Tahograf 4h30</button>
-  <button id="b7" onclick="f7_gforce()">🧭 7. Senzor G / GPS</button>
-  <button id="b8" onclick="f8_hud()">🚘 8. Mod HUD Parbriz</button>
-  <button class="sos" onclick="f9_sos()">🆘 9. Urgență 112</button>
-  <button id="b10" onclick="f10_demo()">⚡ 10. Simulare Drum</button>
+<div class="br" id="ms">Sistem Pregătit — Apasă Butonul 1 (Cameră)</div>
+<div class="bg">
+<button id="b1" onclick="f1()">📷 1. Cameră Video</button>
+<button id="b2" onclick="f2()">⏺️ 2. REC BlackBox</button>
+<button id="b3" onclick="f3()">📸 3. Captură Foto</button>
+<button id="b4" onclick="f4()">📡 4. Radar GPS</button>
+<button id="b5" onclick="f5()">🚨 5. AI Semne & Poliție</button>
+<button id="b6" onclick="f6()">⏱️ 6. Tahograf 4h30</button>
+<button id="b7" onclick="f7()">🧭 7. Senzor G / GPS</button>
+<button id="b8" onclick="f8()">🚘 8. Mod HUD</button>
+<button style="background:#991b1b" onclick="f9()">🆘 9. Urgență 112</button>
+<button id="b10" onclick="f10()">⚡ 10. Simulare</button>
 </div>
 <script>
-const V={
-  ro:{t:"ro-RO",a:"Atenție! Radar în față!",s:"Sistem activ. Drum bun!",sign:"Atenție! Indicator rutier!",cop:"Atenție! Posibil echipaj de poliție în față!"},
-  en:{t:"en-US",a:"Warning! Speed camera!",s:"System active!",sign:"Traffic sign detected!",cop:"Warning! Possible police vehicle ahead!"},
-  de:{t:"de-DE",a:"Achtung! Blitzer voraus!",s:"System aktiv!",sign:"Verkehrszeichen erkannt!",cop:"Achtung! Polizeifahrzeug voraus!"},
-  fr:{t:"fr-FR",a:"Attention! Radar!",s:"Système actif!",sign:"Panneau détecté!",cop:"Attention! Véhicule de police!"},
-  es:{t:"es-ES",a:"Atención! Radar!",s:"Sistema activo!",sign:"Señal detectada!",cop:"Atención! Vehículo policial!"},
-  it:{t:"it-IT",a:"Attenzione! Autovelox!",s:"Sistema attivo!",sign:"Segnale rilevato!",cop:"Attenzione! Polizia davanti!"},
-  hu:{t:"hu-HU",a:"Figyelem! Traffipax!",s:"Rendszer aktív!",sign:"Közlekedési tábla!",cop:"Figyelem! Rendőrautó elöl!"},
-  pl:{t:"pl-PL",a:"Uwaga! Fotoradar!",s:"System aktywny!",sign:"Znak drogowy!",cop:"Uwaga! Radiowóz przed tobą!"},
-  bg:{t:"bg-BG",a:"Внимание! Радар!",s:"Системата е активна!",sign:"Пътен знак!",cop:"Внимание! Полиция отпред!"},
-  ru:{t:"ru-RU",a:"Внимание! Камера!",s:"Система активна!",sign:"Дорожный знак!",cop:"Внимание! Полиция впереди!"},
-  tr:{t:"tr-TR",a:"Dikkat! Radar!",s:"Sistem aktif!",sign:"Trafik işareti!",cop:"Dikkat! Polis aracı!"},
-  nl:{t:"nl-NL",a:"Waarschuwing! Flitspaal!",s:"Systeem actief!",sign:"Verkeersbord!",cop:"Waarschuwing! Politie vooruit!"}
-};
-const RADARE=[{n:"Radar Piatra-Olt DN65",la:44.3614,lo:24.2618},{n:"Radar Găneasa Pod Olt",la:44.4152,lo:24.3165},{n:"Radar Slatina Intrare",la:44.4268,lo:24.3410},{n:"Radar Balș DN65",la:44.3515,lo:24.0980},{n:"Control Brâncoveni",la:44.3160,lo:24.3050}];
-let lang="ro",strm=null,mr=null,chk=[],isRec=false,aiMod=null,aiOn=false,tahoSec=16200,tahoTm=null,demoTm=null,spdHist=[],lastD=999999,lastV=0,lastSignV=0,lastCopV=0,curCoords="--";
-const v=document.getElementById("v"),c=document.getElementById("c"),ctx=c.getContext("2d"),msg=document.getElementById("msg");
-const sc=document.createElement("canvas"),sctx=sc.getContext("2d",{willReadFrequently:true});
-
+const V={ro:{t:"ro-RO",a:"Atenție! Radar în față!",s:"Sistem activ!",sg:"Indicator rutier!",cp:"Posibil echipaj de poliție!"},en:{t:"en-US",a:"Speed camera!",s:"Active!",sg:"Traffic sign!",cp:"Police ahead!"},de:{t:"de-DE",a:"Blitzer voraus!",s:"Aktiv!",sg:"Verkehrszeichen!",cp:"Polizei voraus!"},hu:{t:"hu-HU",a:"Traffipax elöl!",s:"Aktív!",sg:"Tábla!",cp:"Rendőrautó!"},pl:{t:"pl-PL",a:"Fotoradar!",s:"Aktywny!",sg:"Znak!",cp:"Radiowóz!"}};
+const RAD=[{n:"Radar Piatra-Olt",la:44.3614,lo:24.2618},{n:"Radar Găneasa",la:44.4152,lo:24.3165},{n:"Radar Slatina",la:44.4268,lo:24.3410},{n:"Radar Balș",la:44.3515,lo:24.0980},{n:"Brâncoveni",la:44.3160,lo:24.3050}];
+let lang="ro",strm=null,mr=null,chk=[],isR=false,aiM=null,aiO=false,tS=16200,tT=null,dT=null,sH=[],lD=999999,lV=0,lS=0,lC=0,gC="--";
+const v=document.getElementById("v"),c=document.getElementById("c"),ctx=c.getContext("2d"),ms=document.getElementById("ms"),sc=document.createElement("canvas"),sctx=sc.getContext("2d",{willReadFrequently:true});
 function say(t){if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=V[lang].t;speechSynthesis.speak(u)}}
-function distM(a,b,d,e){const R=6371e3,r=Math.PI/180,x=(d-a)*r,y=(e-b)*r,z=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(d*r)*Math.sin(y/2)**2;return Math.round(R*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z)))}
-
-async function f1_cam(){
-  try{
-    try{strm=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true})}
-    catch(e){strm=await navigator.mediaDevices.getUserMedia({video:true})}
-    v.srcObject=strm;
-    v.onloadedmetadata=()=>{c.width=v.videoWidth||640;c.height=v.videoHeight||360};
-    document.getElementById("b1").classList.add("act");
-    msg.innerText="📷 Camera activă! Apasă acum Butonul 5 (AI Semne & Poliție).";
-  }catch(e){alert("Permite accesul la cameră!")}
-}
-
-function f2_rec(){
-  if(!strm){alert("Pornește Butonul 1!");return}
-  const b=document.getElementById("b2");
-  if(!isRec){
-    chk=[];mr=new MediaRecorder(strm);
-    mr.ondataavailable=e=>{if(e.data.size>0)chk.push(e.data)};
-    mr.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chk,{type:"video/webm"}));a.download="Guard_"+Date.now()+".webm";a.click();msg.innerText="✅ Video salvat!"};
-    mr.start();isRec=true;b.classList.add("rec");b.innerText="⏹️ Stop & Salvează";
-  }else{mr.stop();isRec=false;b.classList.remove("rec");b.innerText="⏺️ 2. REC BlackBox"}
-}
-
-function f3_foto(){
-  if(!strm){alert("Pornește Butonul 1!");return}
-  const t=document.createElement("canvas");t.width=v.videoWidth||640;t.height=v.videoHeight||360;
-  t.getContext("2d").drawImage(v,0,0,t.width,t.height);
-  const a=document.createElement("a");a.href=t.toDataURL("image/jpeg",0.9);a.download="Foto_"+Date.now()+".jpg";a.click();
-  msg.innerText="📸 Poză salvată!";
-}
-
-function updRadar(k,d,n,ap){
-  document.getElementById("spd").innerText=k;document.getElementById("dst").innerText=d<50000?d:"--";
-  const r=document.getElementById("rc");
-  if(d<=500&&ap){r.classList.add("alerta");msg.innerText="⚠️ "+n+" ("+d+" m)";if(Date.now()-lastV>8000){say(V[lang].a);lastV=Date.now()}}
-  else{r.classList.remove("alerta");msg.innerText=d<50000?n+" ("+d+" m)":"Drum liber ("+k+" km/h)"}
-}
-
-function f4_gps(){
-  if(demoTm)f10_demo();say(V[lang].s);document.getElementById("b4").classList.add("act");
-  navigator.geolocation.watchPosition(p=>{
-    curCoords=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);
-    if(p.coords.accuracy>35)return;
-    let raw=p.coords.speed!==null?Math.round(p.coords.speed*3.6):0;if(raw<4)raw=0;
-    spdHist.push(raw);if(spdHist.length>4)spdHist.shift();
-    const avg=Math.round(spdHist.reduce((a,b)=>a+b,0)/spdHist.length);
-    let minD=999999,near=null;
-    RADARE.forEach(r=>{const d=distM(p.coords.latitude,p.coords.longitude,r.la,r.lo);if(d<minD){minD=d;near=r}});
-    const ap=minD<=lastD+5;lastD=minD;updRadar(avg,minD,near?near.n:"",ap);
-  },()=>alert("Activează GPS!"),{enableHighAccuracy:true,maximumAge:1000});
-}
-
-function scanCulori(img,sw,sh){
+function dM(a,b,d,e){const R=6371e3,r=Math.PI/180,x=(d-a)*r,y=(e-b)*r,z=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(d*r)*Math.sin(y/2)**2;return Math.round(R*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z)))}
+async function f1(){try{try{strm=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true})}catch(e){strm=await navigator.mediaDevices.getUserMedia({video:true})}v.srcObject=strm;v.onloadedmetadata=()=>{c.width=v.videoWidth||640;c.height=v.videoHeight||360};document.getElementById("b1").classList.add("ac");ms.innerText="📷 Camera activă!"}catch(e){alert("Permite camera!")}}
+function f2(){if(!strm){alert("Pornește Butonul 1!");return}const b=document.getElementById("b2");if(!isR){chk=[];mr=new MediaRecorder(strm);mr.ondataavailable=e=>{if(e.data.size>0)chk.push(e.data)};mr.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chk,{type:"video/webm"}));a.download="Guard_"+Date.now()+".webm";a.click();ms.innerText="✅ Video salvat!"};mr.start();isR=true;b.classList.add("rc");b.innerText="⏹️ Stop & Salvează"}else{mr.stop();isR=false;b.classList.remove("rc");b.innerText="⏺️ 2. REC BlackBox"}}
+function f3(){if(!strm){alert("Pornește Butonul 1!");return}const t=document.createElement("canvas");t.width=v.videoWidth||640;t.height=v.videoHeight||360;t.getContext("2d").drawImage(v,0,0,t.width,t.height);const a=document.createElement("a");a.href=t.toDataURL("image/jpeg",0.9);a.download="Foto_"+Date.now()+".jpg";a.click();ms.innerText="📸 Poză salvată!"}
+function upd(k,d,n,ap){document.getElementById("spd").innerText=k;document.getElementById("dst").innerText=d<50000?d:"--";const r=document.getElementById("rc");if(d<=500&&ap){r.classList.add("al");ms.innerText="⚠️ "+n+" ("+d+" m)";if(Date.now()-lV>8000){say(V[lang].a);lV=Date.now()}}else{r.classList.remove("al");ms.innerText=d<50000?n+" ("+d+" m)":"Drum liber ("+k+" km/h)"}}
+function f4(){if(dT)f10();say(V[lang].s);document.getElementById("b4").classList.add("ac");navigator.geolocation.watchPosition(p=>{gC=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);if(p.coords.accuracy>35)return;let rw=p.coords.speed!==null?Math.round(p.coords.speed*3.6):0;if(rw<4)rw=0;sH.push(rw);if(sH.length>4)sH.shift();const av=Math.round(sH.reduce((a,b)=>a+b,0)/sH.length);let mD=999999,nr=null;RAD.forEach(r=>{const d=dM(p.coords.latitude,p.coords.longitude,r.la,r.lo);if(d<mD){mD=d;nr=r}});const ap=mD<=lD+5;lD=mD;upd(av,mD,nr?nr.n:"",ap)},()=>alert("Activează GPS!"),{enableHighAccuracy:true,maximumAge:1000})}
+async function f5(){if(!strm){alert("Pornește Butonul 1!");return}const b=document.getElementById("b5");if(aiO){aiO=false;b.classList.remove("ac");ctx.clearRect(0,0,c.width,c.height);ms.innerText="AI oprit.";return}c.width=v.videoWidth||640;c.height=v.videoHeight||360;aiO=true;b.classList.add("ac");ms.innerText="⏳ Se încarcă AI...";if(!aiM&&typeof cocoSsd!=="undefined"){try{aiM=await cocoSsd.load()}catch(e){}}ms.innerText="🚨 AI Activ (Semne & Poliție)!";loop()}
+async function loop(){if(!aiO)return;ctx.clearRect(0,0,c.width,c.height);const sw=160,sh=90;sc.width=sw;sc.height=sh;sctx.drawImage(v,0,0,sw,sh);const im=sctx.getImageData(0,0,sw,sh).data;for(let y=8;y<sh-12;y+=4)for(let x=8;x<sw-8;x+=4){const i=(y*sw+x)*4;if(im[i]>150&&im[i+1]<70&&im[i+2]<70){let cn=0;for(let dy=-4;dy<=4;dy+=2)for(let dx=-4;dx<=4;dx+=2){const ni=((y+dy)*sw+(x+dx))*4;if(im[ni]>135&&im[ni+1]<80&&im[ni+2]<80)cn++}if(cn>=9){const bx=(x/sw)*c.width-35,by=(y/sh)*c.height-35;ctx.strokeStyle="#ef4444";ctx.lineWidth=4;ctx.strokeRect(bx,by,75,75);ctx.fillStyle="red";ctx.fillRect(bx,by>22?by-22:by,130,22);ctx.fillStyle="#fff";ctx.font="bold 12px sans-serif";ctx.fillText("⚠️ INDICATOR",bx+4,by>22?by-6:by+15);if(Date.now()-lS>7000){say(V[lang].sg);lS=Date.now()}break}}}if(aiM){try{const pr=await aiM.detect(v),tr={"stop sign":"STOP","traffic light":"SEMAFOR","car":"MAȘINĂ","truck":"CAMION","bus":"AUTOBUZ","person":"PIETON"};pr.forEach(p=>{if(p.score>0.4&&tr[p.class]){const[x,y,w,h]=p.bbox;let lb=tr[p.class]+" "+Math.round(p.score*100)+"%",cl="#00f0ff";const sx=Math.max(0,Math.floor((x/c.width)*sw)),sy=Math.max(0,Math.floor((y/c.height)*sh)),ex=Math.min(sw,Math.floor(((x+w)/c.width)*sw)),ey=Math.min(sh,Math.floor(((y+h)/c.height)*sh));let al=0,gl=0;for(let py=sy;py<ey;py+=2)for(let px=sx;px<ex;px+=2){const i=(py*sw+px)*4;if(im[i+2]>140&&im[i]<85&&im[i+1]<115)al++;if(im[i]>165&&im[i+1]>165&&im[i+2]<75)gl++}if((p.class==="car"||p.class==="truck")&&((al>=5&&gl>=3)||al>=12)){lb="🚨 POLIȚIE!";cl="#3b82f6";if(Date.now()-lC>8000){say(V[lang].cp);lC=Date.now()}}ctx.strokeStyle=cl;ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);ctx.fillStyle="rgba(0,0,0,0.8)";ctx.fillRect(x,y>22?y-22:y,Math.max(w,120),22);ctx.fillStyle=cl;ctx.font="bold 12px sans-serif";ctx.fillText(lb,x+5,y>22?y-6:y+15)}})}catch(e){}}requestAnimationFrame(loop)}
